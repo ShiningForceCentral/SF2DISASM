@@ -249,6 +249,12 @@ DetermineRandomAttackSpell:
                 movem.l d1-d2/a0,-(sp)
                 move.w  combatant(a6),d0
                 
+			if (FIX_NO_ATTACK_RANDOM_SPELL_MUDDLED=1)
+				; Do not trigger random attack spell if muddled
+				jsr     GetStatusEffects
+				andi.w  #STATUSEFFECT_MUDDLE,d1
+				bne.s   @Done
+			endif
                 ; Check equipped weapon
                 jsr     GetEquippedWeapon ; -> d1.w = item entry, d2.w = slot
                 moveq   #5,d2             ; d2.w = object property bytes number
@@ -321,7 +327,61 @@ LoadBattlesceneMusicIndex:
                 
                 movem.l d1-d2/a0,-(sp)
                 tst.b   d0
-                bmi.s   @Enemy
+
+                bmi     @Enemy
+
+				if (ENABLE_ALLY_SPECIAL_MUSIC=1)
+                    ; Check if battle action is an item and skip special music if so
+                    move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
+                    cmpi.w  #BATTLEACTION_USE_ITEM,d2
+                    beq.s   @SpecialMusicDisabled
+					
+					; Verify which table to use
+					jsr     GetClassType
+					beq.s   @SpecialMusicUnpromoted
+					
+					; Promoted
+					lea		table_AllyBattlesceneMusics_Promoted(pc),a0
+					bra.s	@SpecialMusicTest
+@SpecialMusicUnpromoted:
+					lea		table_AllyBattlesceneMusics_Unpromoted(pc),a0
+@SpecialMusicTest:
+					move.w  d0,d1
+					moveq   #1,d2
+					jsr     (FindSpecialPropertyBytesAddressForObject).w
+					bcs.s   @SpecialMusicDisabled ; No special music defined for this Force member
+					move.b  (a0),d3
+                    bra	    @LoadIndex ; Submit the special music
+@SpecialMusicDisabled:
+				endif
+                if (ENABLE_ALLY_SUPPORT_MUSIC=1)
+					; Fix for ranged attacks that trigger support music incorrectly (because no target is visible at the start of the scene)
+					move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
+                    cmpi.w  #BATTLEACTION_ATTACK,d2
+                    beq.s   @SupportMusicDisabled
+					
+                    ; Ignore muddled Force members for support music check
+                    jsr     GetStatusEffects
+                    andi.w  #STATUSEFFECT_MUDDLE,d1
+                    bne.s   @SupportMusicDisabled
+
+                    ; Check if there is a monster target
+                    clr.w   d2
+                    move.b  ((BATTLESCENE_FIRST_ENEMY-$1000000)).w,d2
+                    cmpi.b  #-1,d2
+                    beq.s   @SupportMusic ; No monster target in the battlescene and not muddled: go ahead with support music
+@SupportMusicDisabled:
+                endif
+
+                if (ENABLE_ALLY_SPELL_MUSIC=1)
+                    ; Check if battle action is a spell or item
+                    move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
+                    cmpi.w  #BATTLEACTION_CAST_SPELL,d2
+                    beq.s   @SpellOrItemMusic
+                    cmpi.w  #BATTLEACTION_USE_ITEM,d2
+                    beq.s   @SpellOrItemMusic
+                endif
+
                 move.b  #MUSIC_ATTACK,d3
                 jsr     GetClassType
                 beq.s   @LoadIndex
@@ -332,9 +392,55 @@ LoadBattlesceneMusicIndex:
                 jsr     GetEnemy
                 moveq   #1,d2
                 jsr     (FindSpecialPropertyBytesAddressForObject).w
-                bcs.s   @LoadIndex
-                move.b  (a0),d3
-@LoadIndex:     move.b  d3,((BATTLESCENE_MUSIC_INDEX-$1000000)).w
+                bcs.s   @EnemyNotSpecial ; Special music not found: go to default enemy music selection logic
+                move.b  (a0),d3 ; Special music found
+                bra.s   @LoadIndex ; Load the special music
+@EnemyNotSpecial:
+                if (ENABLE_ENEMY_SUPPORT_MUSIC=1)
+					; Fix for ranged attacks that trigger support music incorrectly (because no target is visible at the start of the scene)
+					move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
+                    cmpi.w  #BATTLEACTION_ATTACK,d2
+                    beq.s   @EnemySupportMusicDisabled
+					
+                    ; Ignore muddled monsters for support music check
+                    jsr     GetStatusEffects
+                    andi.w  #STATUSEFFECT_MUDDLE,d1
+                    bne.s   @EnemySupportMusicDisabled
+
+                    ; Check if there is a Force member target
+                    clr.w   d2
+                    move.b  ((BATTLESCENE_FIRST_ALLY-$1000000)).w,d2
+                    cmpi.b  #-1,d2
+                    beq.s   @EnemySupportMusic ; No Force member target in the battlescene and not muddled: go ahead with support music
+@EnemySupportMusicDisabled:
+                endif
+                if (ENABLE_ENEMY_SPELL_MUSIC=1)
+                    ; Check if battle action is a spell or item
+                    move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
+                    cmpi.w  #BATTLEACTION_CAST_SPELL,d2
+                    beq.s   @EnemySpellOrItemMusic
+                    cmpi.w  #BATTLEACTION_USE_ITEM,d2
+                    beq.s   @EnemySpellOrItemMusic
+                endif
+				
+				; Use normal monster music we all know and love
+				move.b  #MUSIC_ENEMY_ATTACK,d3
+                bra.s   @LoadIndex
+				
+                if (ENABLE_ENEMY_SUPPORT_MUSIC=1)
+@EnemySupportMusic:
+                    move.b  #ENEMY_SUPPORT_MUSIC,d3
+                    bra.s   @LoadIndex
+				endif
+                if (ENABLE_ENEMY_SPELL_MUSIC=1)
+@EnemySpellOrItemMusic:
+                    move.b  #ENEMY_SPELL_MUSIC,d3
+                    bra.s   @LoadIndex
+				endif
+
+				nop ; To avoid the assembler being angry with trivial branch when all patches are disabled
+@LoadIndex:
+				move.b  d3,((BATTLESCENE_MUSIC_INDEX-$1000000)).w
                 movem.l (sp)+,d1-d2/a0
                 rts
 
