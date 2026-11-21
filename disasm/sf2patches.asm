@@ -221,6 +221,7 @@ SLOW_DIVIDER						equ 8		; Modify this value to adjust the power of Slow (8 in t
 ARCHER_DAMAGE_BONUS_IGNORE_DEF:		equ 0		; 0 = OFF, 1 = ON   Change the Archer 25% damage bonus against Flying/Hovering characters to ignore DEF.
 PLAY_CONSUMABLE_ITEM_ANIMATION:		equ 0		; 0 = OFF, 1 = ON   If enabled, play spell animation attached to a consumable item.
 ATTACKS_CHECK_STATUS_RESISTANCE:	equ 1		; 0 = OFF, 1 = ON   If enabled, status resistance can prevent status ailments from attacks (minor: 1/4 chance of avoiding ailment, major: 1/2 chance).
+JEWELS_GRANT_STATUS_RESISTANCE:		equ 0		; 0 = OFF, 1 = ON   If enabled, give major/immunity to status effects to Bowie when he gets the Jewels.
 
 
 ; Menu enhancements
