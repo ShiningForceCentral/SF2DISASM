@@ -226,6 +226,7 @@ ATTACKS_CHECK_STATUS_RESISTANCE:	equ 1		; 0 = OFF, 1 = ON   If enabled, status r
 JEWELS_GRANT_STATUS_RESISTANCE:		equ 0		; 0 = OFF, 1 = ON   If enabled, give major/immunity to status effects to Bowie when he gets the Jewels.
 UNRESISTED_SLOW_ALWAYS_LAND:		equ 1		; 0 = OFF, 1 = ON   If enabled, Slow debuff will always land successfully if the target has no status resistance (this is enabled in the base game).
 MUDDLE1_IGNORES_STATUS_RESISTANCE:  equ 1		; 0 = OFF, 1 = ON	If enabled, Muddle 1 will ignore status resistance of the target (this is enabled in the base game).
+DAMAGE_CURE_SLEEP:					equ 0		; 0 = OFF, 1 = ON	If enabled, receiving damage will cure sleep status ailment.
 
 
 ; Menu enhancements
