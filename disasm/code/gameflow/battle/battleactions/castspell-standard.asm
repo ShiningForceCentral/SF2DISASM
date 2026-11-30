@@ -994,15 +994,12 @@ spellEffect_BraveApple:
                                                         ; Message, Combatant, Item or Spell, Number
 @EvaluateLearnedSpell:
                 
-                txt     MESSAGE_DELAY   ; Shows "{D1}" so the last stat up message has a little time to breathe! 
-			
+				; Message delay and spell learning sound effect are trickier to implement here
+				; because the actions are deferred until battlescene execution
+				
                 move.b  (a1)+,d1
                 cmpi.b  #-1,d1
                 beq.s   @Return
-                
-			if (SPELL_LEARNING_SOUND_EFFECT>=1)
-				sndCom	SPELL_LEARNING_SOUND_EFFECT
-			endif
 
                 move.w  d1,d2
                 andi.w  #SPELLENTRY_MASK_INDEX,d2
