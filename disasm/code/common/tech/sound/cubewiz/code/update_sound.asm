@@ -84,38 +84,38 @@ $$doUpdate:
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
     call  ParseYm1ChannelData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm1ChannelData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm1ChannelData
-    call  SendDacByte
+    ; call  SendDacByte
     ld  a, 1
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
     call  ParseYm2ChannelData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm2ChannelData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm6DacChannelData
-    call  SendDacByte
+    ; call  SendDacByte
     xor  a
     ld  (iy+0),  a
     call  ParsePsgToneData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParsePsgToneData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParsePsgToneData
-    call  SendDacByte
+    ; call  SendDacByte
     inc  (iy+0)
     call  ParsePsgNoiseData
-    call  SendDacByte
+    ; call  SendDacByte
     
     ; SFX Update
     ld  a, SFX_BANK_INDEX

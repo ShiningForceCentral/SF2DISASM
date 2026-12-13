@@ -38,7 +38,7 @@
     include "code\command\main\fade_out.asm"
     include "code\ym\set_timer.asm"
     include "code\music_resuming.asm"
-    include "code\dac\send_dac_byte.asm"
+    ; include "code\dac\send_dac_byte.asm"
   align 10h, 0
     include "bankdefs.asm"
   align 10h, 0

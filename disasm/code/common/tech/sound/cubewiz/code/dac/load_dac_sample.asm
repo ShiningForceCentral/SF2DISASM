@@ -34,6 +34,6 @@ $$doLoad:
     ld  l, a    ; bytes 7-6 : sample pointer
     xor  a
     ld  (NEW_SAMPLE), a
-    ld  a, (PCM_BANK)
-    call  LoadBank
+    ; ld  a, (PCM_BANK)
+    ; call  LoadBank
     ret
