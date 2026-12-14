@@ -4,21 +4,23 @@
 MainLoop:      
 
     ; Update DAC, except when YM timer overflows, in that case run a sound update tick
+    ;ld   a, (YM1_REGISTER)
+	;ld   b, a
+    ;and  2    					; Bit 0/1 is set when timer A/B overflows
+    ;jp   z, DacTick
+	; 34 cycles (13 4 7 10)
+	
+	;ld   a, b
+    ;and  80h
+    ;jp   nz, MainLoop        	; Bit 7: wait for YM to be available
+	; 21 cycles (4 7 10)
+	
+    ; Update DAC, except when YM timer overflows, in that case run a sound update tick
     ld   a, (YM1_REGISTER)
-	ld   b, a
     and  2    					; Bit 0/1 is set when timer A/B overflows
     jp   z, DacTick
-	ld   a, b
-    and  80h
-    jp   nz, MainLoop        	; Bit 7: wait for YM to be available
+	; 30 cycles (13 7 10)
 	
-	; TODO: favoriser le non-jump
-
-    ; Check new DAC sample
-    ld  a, (NEW_SAMPLE)
-    or  a    
-    call  nz, LoadDacSample
-
 	; Save DAC registers to RAM
     ld  a, d
     ld  (DAC_REMAINING_LENGTH), a
@@ -28,15 +30,18 @@ MainLoop:
     ld  (DAC_LAST_OFFSET), a
     ld  a, l
     ld  (DAC_LAST_OFFSET+1), a
+	; 68 cycles (4 13 4 13 4 13 4 13)
+	
+	; Update 1 music tick on YM/PSG
+    call  UpdateSound
+	; 17 cycles
 	
 	; Check for new command
     ld  a, (NEW_COMMAND)
     or  a
     call  nz, ProcessNewCommand
+	; 27 cycles (13 4 10)
 
-	; Update 1 music tick on YM/PSG
-    call  UpdateSound
-	
 	; Load DAC RAM to registers
     ld  a, (DAC_LAST_OFFSET)
     ld  h, a    
@@ -45,30 +50,46 @@ MainLoop:
     ld  a, (DAC_REMAINING_LENGTH)
     ld  d, a    
     ld  a, (DAC_REMAINING_LENGTH+1)
-    ld  e, a  
+    ld  e, a
+	; 68 cycles (13 4 13 4 13 4 13 4)
+	
+    ; Check new DAC sample
+    ld  a, (NEW_SAMPLE)
+    or  a    
+    call  nz, LoadDacSample		; Condition not met most of the time (10 cycles instead of 17)
+	; 27 cycles (13 4 10)
+	
+	; Switch back to the PCM bank
+    ld  a, (PCM_BANK)
+    call  LoadBank
+	; 23 cycles (13 10)
+	
+    ; We are now feeding the DAC
+    ld  a, YMREG_DAC_OUTPUT
+    ld  (YM1_REGISTER),  a
+	; 20 cycles (7 13)
 	
 DacTick:
     ; Check remaining sample length
     ld  a, d
     or  e
-    jp  z, MainLoop
-
+    jr  z, MainLoop
+	; 15 cycles (4 4 7)		; assuming a sample is playing (condition not met)
+	
     ; Send sample byte
-    ld  a, YMREG_DAC_OUTPUT
-    ld  (YM1_REGISTER),  a
     ld  a, (hl)				; get next DAC byte (8-bit PCM)
     inc  hl
     ld  (YM1_DATA), a       ; send DAC byte
     dec  de                 ; decrement remaining sample length
-
+	; 32 cycles (7 6 13 6)
+	
     ; Apply DAC playback rate
-DacLoop:        
+DacPeriod:        
     ld  b, 5    ; loop parameter is dynamically changed to adjust time period of a DAC sound   
     djnz  $     ; loop b times before new checks
-
-	; Ajout temporaire pour compenser le CPU qui exécute plus vite le code :D
-DacWasteTime:
-    ld  b, 3	; <= ajouter ça à "period" des samples vanilla, et implémenter une formule qui relit le sample rate à period 
-    djnz  $
+	; 7 + (period * 13 - 5) cycles
 
     jp  MainLoop
+	; 10 cycles
+	
+	; DAC minimal loop = 102 cycles

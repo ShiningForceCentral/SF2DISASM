@@ -211,7 +211,8 @@ RESUME_MUSIC_AFTER_JOIN_JINGLE:     equ 1       ; Resume background music after 
 EXPANDED_PCM_ENTRIES:		equ 128		; Set to 128 because Cubewiz sound driver layout was changed to support extra sample entries (128, up from vanilla 17).
 EXPANDED_YM_FREQUENCIES:	equ 88		; Set to 88 because Cubewiz has room for 4 extra YM frequencies (88, up from vanilla 84).
 EXPANDED_YM_INSTRUMENTS:	equ 1		; Set to 1 because Cubewiz was changed to support maximal size for yminst.bin (8192, up from vanilla 4096).
-VANILLA_PCM_PERIOD_OFFSET: 	equ 3		; Set to 3 so that vanilla PCM samples sound roughly the same with the new DAC streaming loop.
+DAC_BASE_CLOCK_CYCLES:		equ 102		; Approximate base number of clock cycles on the Z80 to feed 1 PCM byte to the YM (period = 1).
+DAC_PERIOD_CLOCK_CYCLES:	equ 13		; Additional clock cycles that can be introduced through 'period' to lower rate of a sample (period > 1).
 
 
 resumeBattlesceneMusic = 1

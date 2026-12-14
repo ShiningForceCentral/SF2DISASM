@@ -2,9 +2,9 @@
 
 
 UpdateSound:
-    push  bc
-    push  de
-    push  hl
+    ;push  bc
+    ;push  de
+    ;push  hl
     
     ; toggle DAC on YM6
     
@@ -66,7 +66,8 @@ $$checkFadeout:
     cp  0Ch
     jr  nz, $$doUpdate
     call  StopMusic
-    jp  $$return
+	ret
+    ;jp  $$return
 
 $$decrementFadeoutTimer:
     dec  a
@@ -151,11 +152,11 @@ $$doUpdate:
     ld  a, 0
     ld  (PROCESSING_SFX), a
 
-$$return:
-    ld  a, (PCM_BANK)
-    call  LoadBank
-    pop  hl
-    pop  de
-    pop  bc
+;$$return:
+    ; ld  a, (PCM_BANK)
+    ; call  LoadBank
+    ;pop  hl
+    ;pop  de
+    ;pop  bc
     ret
 

@@ -19,7 +19,7 @@ $$doLoad:
     ld  a, (hl)    ; byte 0 : time period used
     inc  hl
     inc  hl    ; byte  2 : bank to load
-    ld  (DacLoop+1), a  ; change loop operand to change DAC playback time period
+    ld  (DacPeriod+1), a  ; change loop operand to change DAC playback time period
     ld  a, (hl) 
     ld  (PCM_BANK), a
     inc  hl
