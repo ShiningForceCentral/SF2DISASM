@@ -36,12 +36,6 @@ MainLoop:
     call  UpdateSound
 	; 17 cycles
 	
-	; Check for new command
-    ld  a, (NEW_COMMAND)
-    or  a
-    call  nz, ProcessNewCommand
-	; 27 cycles (13 4 10)
-
 	; Load DAC RAM to registers
     ld  a, (DAC_LAST_OFFSET)
     ld  h, a    
@@ -53,6 +47,12 @@ MainLoop:
     ld  e, a
 	; 68 cycles (13 4 13 4 13 4 13 4)
 	
+	; Check for new command
+    ld  a, (NEW_COMMAND)
+    or  a
+    call  nz, ProcessNewCommand		; NOTE: must be called after DAC RAM has been loaded to registers
+	; 27 cycles (13 4 10)
+
     ; Check new DAC sample
     ld  a, (NEW_SAMPLE)
     or  a    
