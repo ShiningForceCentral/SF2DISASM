@@ -4,18 +4,6 @@
 MainLoop:      
 
     ; Update DAC, except when YM timer overflows, in that case run a sound update tick
-    ;ld   a, (YM1_REGISTER)
-	;ld   b, a
-    ;and  2    					; Bit 0/1 is set when timer A/B overflows
-    ;jp   z, DacTick
-	; 34 cycles (13 4 7 10)
-	
-	;ld   a, b
-    ;and  80h
-    ;jp   nz, MainLoop        	; Bit 7: wait for YM to be available
-	; 21 cycles (4 7 10)
-	
-    ; Update DAC, except when YM timer overflows, in that case run a sound update tick
     ld   a, (YM1_REGISTER)
     and  2    					; Bit 0/1 is set when timer A/B overflows
     jp   z, DacTick
