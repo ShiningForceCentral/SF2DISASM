@@ -2,12 +2,8 @@
 
 
 UpdateSound:
-    ;push  bc
-    ;push  de
-    ;push  hl
-    
+
     ; toggle DAC on YM6
-    
     ld  bc, (YMREG_DAC_ENABLE<<8)+80h
     ld  a, (MUSIC_YM6_FM_MODE)
     or  a
@@ -67,7 +63,6 @@ $$checkFadeout:
     jr  nz, $$doUpdate
     call  StopMusic
 	ret
-    ;jp  $$return
 
 $$decrementFadeoutTimer:
     dec  a
@@ -85,38 +80,28 @@ $$doUpdate:
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
     call  ParseYm1ChannelData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm1ChannelData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm1ChannelData
-    ; call  SendDacByte
     ld  a, 1
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
     call  ParseYm2ChannelData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm2ChannelData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParseYm6DacChannelData
-    ; call  SendDacByte
     xor  a
     ld  (iy+0),  a
     call  ParsePsgToneData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParsePsgToneData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParsePsgToneData
-    ; call  SendDacByte
     inc  (iy+0)
     call  ParsePsgNoiseData
-    ; call  SendDacByte
     
     ; SFX Update
     ld  a, SFX_BANK_INDEX
@@ -151,12 +136,5 @@ $$doUpdate:
     call  ParsePsgNoiseData    
     ld  a, 0
     ld  (PROCESSING_SFX), a
-
-;$$return:
-    ; ld  a, (PCM_BANK)
-    ; call  LoadBank
-    ;pop  hl
-    ;pop  de
-    ;pop  bc
     ret
 
