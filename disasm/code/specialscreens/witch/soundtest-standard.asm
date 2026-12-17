@@ -22,7 +22,7 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
                 
 @Right:         btst    #INPUT_BIT_RIGHT,((PLAYER_1_INPUT-$1000000)).w
                 beq.s   @Left
-                cmpi.w  #91,d7      ; check we're not trying to go beyond final track
+                cmpi.w  #108,d7      ; check we're not trying to go beyond final track
                 bge.s   @First      ; if we are, go to first track (circular navigation)
                 addq.w  #1,d7
                 bra.s   @UpdateTrack
@@ -37,7 +37,7 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
 @First:         move.b  #0,d7       ; go to first track
                 bra.s   @UpdateTrack
 
-@Last:          move.b  #91,d7      ; go to last track
+@Last:          move.b  #108,d7      ; go to last track
                 bra.s   @UpdateTrack
 
 @A:             btst    #INPUT_BIT_A,((PLAYER_1_INPUT-$1000000)).w
@@ -47,14 +47,16 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
                 sndCom  SOUND_COMMAND_FADE_OUT
                 bra.s   @Start
                 
-@C:             btst    #INPUT_BIT_C,((PLAYER_1_INPUT-$1000000)).w
+@C:             btst    #INPUT_BIT_START,((PLAYER_1_INPUT-$1000000)).w
+                bne.s   @PlayTrack2
+                btst    #INPUT_BIT_C,((PLAYER_1_INPUT-$1000000)).w
                 beq.s   @B
-                
-                ; Play track if pressed C
+				
+                ; Play track if pressed C or play track without stopping first if pressed START
 @PlayTrack:     sndCom  MUSIC_STOP
-                move.b  d1,d0
+@PlayTrack2:    move.b  d1,d0
                 sndCom  SOUND_COMMAND_GET_D0_PARAMETER
-                
+
                 ; Exit sound test if pressed B
 @B:             btst    #INPUT_BIT_B,((PLAYER_1_INPUT-$1000000)).w
                 bne.s   @Return
@@ -70,10 +72,32 @@ table_Soundtracks:
                 dc.b MUSIC_MAIN_THEME
                 dc.b MUSIC_ATTACK
                 dc.b MUSIC_PROMOTED_ATTACK
+                dc.b MUSIC_PROMOTED_ATTACK_LOOP
                 dc.b MUSIC_ENEMY_ATTACK
                 dc.b MUSIC_BOSS_ATTACK
                 dc.b MUSIC_ZEON_ATTACK
                 dc.b MUSIC_TOWN
+                dc.b MUSIC_SAD_JOIN
+                dc.b MUSIC_SAVE
+                dc.b MUSIC_CURE
+                dc.b MUSIC_UNUSED_REVIVE
+                dc.b MUSIC_REVIVE
+                dc.b MUSIC_CUSTOM_THE_FIRST_BATTLE
+                dc.b MUSIC_CUSTOM_SILENCE
+                dc.b MUSIC_CUSTOM_SELF_DISCIPLINE
+                dc.b MUSIC_CUSTOM_FINAL
+                dc.b MUSIC_CUSTOM_LAST_AREA_ABRIDGED
+                dc.b MUSIC_CUSTOM_SHOP
+                dc.b MUSIC_CUSTOM_AIRSHIP
+                dc.b MUSIC_CUSTOM_CHOOSE_A_PATH
+                dc.b MUSIC_CUSTOM_GUARDIANA_CASTLE
+                dc.b MUSIC_CUSTOM_BATTLE_FOR_TOMORROW
+                dc.b MUSIC_CUSTOM_CHALA
+                dc.b MUSIC_CUSTOM_YOYO_SAD
+                dc.b MUSIC_CUSTOM_YOYO
+                dc.b MUSIC_CUSTOM_COZY_CAVE
+                dc.b MUSIC_CUSTOM_MAGUS
+                dc.b MUSIC_CUSTOM_MAGUS_ABRIDGED
                 dc.b MUSIC_INTRO
                 dc.b MUSIC_WITCH
                 dc.b MUSIC_SUSPEND
@@ -85,11 +109,6 @@ table_Soundtracks:
                 dc.b MUSIC_PIANO_THEME
                 dc.b MUSIC_CORRUPTED_SAVE
                 dc.b MUSIC_JOIN
-                dc.b MUSIC_SAD_JOIN
-                dc.b MUSIC_SAVE
-                dc.b MUSIC_CURE
-                dc.b MUSIC_UNUSED_REVIVE
-                dc.b MUSIC_REVIVE
                 dc.b MUSIC_PROMOTION
                 dc.b MUSIC_CURSED_ITEM
                 dc.b MUSIC_ITEM
@@ -165,14 +184,14 @@ table_Soundtracks:
 
 table_SoundtrackTitles:
                 defineName ""
-                defineName "Legend of Light"
-                defineName "The Young Men of Granseal"
-                defineName "Fight, with the Ancient Light"
-                defineName ""
-                defineName "Dark Force"
-                defineName "Footsteps of Ruin"
-                defineName "Roar of the King of Devils"
-                defineName "A Peaceful Moment"
+                defineName "Test Silence"
+                defineName "Test Note Length"
+                defineName "Test Basic"
+                defineName "Test Tricky Loop"
+                defineName "Test Illegal Volume Ramp"
+                defineName "Test Sample"
+                defineName "Test Effects"
+                defineName "Test PSG"
                 defineName "Lurking in the Darkness"
                 defineName "Witch in the Forest of Illusion"
                 defineName "Midnight in the Forest of Illusion"
@@ -184,11 +203,11 @@ table_SoundtrackTitles:
                 defineName "Twilight of the Warriors"
                 defineName "Oh, Damnit"
                 defineName "Joined the Party"
-                defineName "Sadly Joined the Party"
-                defineName "Save"
-                defineName "Antidote"
-                defineName "Revival, Long Version"
-                defineName "Revival"
+                defineName "Obviously Town Theme"
+                defineName "Maker's Ruin"
+                defineName "L1 Battle"
+                defineName "SF1 Attack"
+                defineName "First Area"
                 defineName "Promotion"
                 defineName "You've Been Cursed!"
                 defineName "It's a Treasure Chest!"
@@ -209,26 +228,26 @@ table_SoundtrackTitles:
                 defineName ""
                 defineName ""
                 defineName ""
+                defineName "The First Battle"
+                defineName "Silence"
+                defineName "Self Discipline"
+                defineName "Final"
+                defineName "Last Area (Abridged)"
+                defineName "Shop"
+                defineName "Airship"
                 defineName ""
                 defineName ""
                 defineName ""
                 defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
+                defineName "Choose a Path"
+                defineName "Guardia(na) Castle"
+                defineName "Battle for Tomorrow"
+                defineName "Cha-La"
+                defineName "Yoyo (Sad)"
+                defineName "Yoyo"
+                defineName "Cozy Cave"
+                defineName "Magus"
+                defineName "Magus (Abridged)"
                 defineName "SFX: MENU_SWITCH"
                 defineName "SFX: MENU_SELECTION"
                 defineName "SFX: VALIDATION"

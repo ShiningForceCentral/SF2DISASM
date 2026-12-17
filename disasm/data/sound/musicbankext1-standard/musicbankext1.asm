@@ -6,10 +6,11 @@
    include "..\enums.asm"
    org 08000h
 
+		dw Music_51
 		dw Music_56
 		dw Music_56
 		dw Music_56
 		dw Music_56
 		dw Music_56
-		dw Music_56
-		include "music56.asm"
+		include "music51.asm"	; [CUSTOM] Airship
+		include "music56.asm"	; [CUSTOM] Choose a Path
