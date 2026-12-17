@@ -136,8 +136,6 @@ $$initMusicChannelsLoop:
     ld  (ix+NOTE_SHIFT), a
     ld  (ix+FREQUENCY_SHIFT), a
     ld  (ix+SLIDE_SPEED), a
-    ld  a, 1
-    ld  (ix+STEREO_PANNING), a
     ld  d, (ix+DATA_CURSOR+1)
     ld  e, (ix+DATA_CURSOR)
     ld  a, (de)
@@ -155,7 +153,8 @@ $$activateStereoOutputsLoop:
     ld  a, b
     dec  a
     ld  (CALL_YM_PART2), a ; set to $01 when managing YM4,5,6 channels, to call part 2 of YM
-    ld  bc, YMREG_PANNING<<8+0C0h  ; activate left and right sound outputs for each channel
+	ld  b, YMREG_PANNING
+	ld  c, 0C0h  ; activate left and right sound outputs for each channel
     call  ApplyYmInput
     inc  b
     call  ApplyYmInput
@@ -166,7 +165,7 @@ $$activateStereoOutputsLoop:
     ld  a, 0C0h
     ld  (MUSIC_CHANNEL_YM1+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM2+STEREO_PANNING), a
-    ld  (MUSIC_CHANNEL_YM3+STEREO_PANNING), a    
+    ld  (MUSIC_CHANNEL_YM3+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM4+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM5+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM6+STEREO_PANNING), a

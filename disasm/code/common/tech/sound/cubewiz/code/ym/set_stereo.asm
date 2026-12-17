@@ -6,7 +6,7 @@ SetYm1StereoPanning:
     ld  a, (de)
     bit  0, a
     ret  nz
-    and  0C0h
+    ; and  0C0h  ; Not necessary if music data is sane
     ld  (ix+STEREO_PANNING), a
     ld  c, a
     ld  b, YMREG_PANNING
@@ -19,7 +19,7 @@ SetYm1StereoPanning:
 SetYm2StereoPanning:
     inc  de
     ld  a, (de)
-    and  0C0h
+    ; and  0C0h  ; Not necessary if music data is sane
     ld  (ix+STEREO_PANNING), a
     ld  c, a
     ld  b, YMREG_PANNING

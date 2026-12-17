@@ -82,7 +82,45 @@ ResumeMusic:
     ld  (DAC_REMAINING_LENGTH+1), a
     ld  (DAC_LAST_OFFSET), a
     ld  (DAC_LAST_OFFSET+1), a
-        
+    
+	; Restore panning
+
+	; YM 1 (1st register)
+    ld  b, YMREG_PANNING
+    ld  a, (MUSIC_CHANNEL_YM1+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 2
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM2+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 3
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM3+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 4 (2nd register)
+    ld  b, YMREG_PANNING
+    ld  a, (MUSIC_CHANNEL_YM4+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+
+	; YM 5
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM5+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+
+	; YM 6
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM6+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+    
     pop  hl
     pop  de
     ret
