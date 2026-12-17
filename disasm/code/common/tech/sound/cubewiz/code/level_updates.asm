@@ -73,7 +73,8 @@ ApplyOutputLevel:
 UpdateYmInstrumentLevels:
     ; new workflow yet to implement :
     ; for each of the 10 channels, update SFX channel instrument in priority over music instrument
-    ; 
+
+	call LoadYmInstrumentBank
     ld  iy, CURRENT_CHANNEL
     xor  a
     ld  (CALL_YM_PART2), a
@@ -103,5 +104,4 @@ UpdateYmInstrumentLevels:
     ld  ix, MUSIC_CHANNEL_YM6
     ld  a, (ix+LEVEL)
     call  LoadYmInstrument
-    xor  a
-    ret
+	jp  RestoreBank

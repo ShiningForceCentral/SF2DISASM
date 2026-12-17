@@ -4,6 +4,10 @@
 StopMusic:
     push  hl
 
+	; This reloads instruments with 0 level and sends a key off to all 6 channels
+	; Channels 4, 5, 6 are excluded if they are currently being used for SFX
+	
+	call LoadYmInstrumentBank
     ld  iy, CURRENT_CHANNEL
     xor  a
     ld  (CALL_YM_PART2), a
@@ -58,6 +62,7 @@ $$skipYm5:
     call  ApplyYm1ConditionalInput
     jr  $$skipYm6
 $$skipYm6:
+	call RestoreBank
     ld  hl, PSG_PORT
     ld  a, 9Fh
     ld  (hl), a    ; set PSG channel 1 volume to 0

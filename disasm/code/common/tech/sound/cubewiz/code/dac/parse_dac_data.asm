@@ -69,8 +69,9 @@ $$parseByte:
     ld  a, (ix+CHANNEL_FREE)
     or  a
     jr  nz, $$return  ; return if channel has  nothing  to do
+	call LoadYmInstrumentBank
     ld  a, (ix+LEVEL)
-    jp  LoadYmInstrument ; else, load  note and return
+    jp LoadYmInstrumentAndRestoreBank ; else, load  note and return
 
 $$return:
     ret

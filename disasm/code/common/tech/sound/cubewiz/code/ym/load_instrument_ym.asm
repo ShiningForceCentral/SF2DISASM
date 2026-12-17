@@ -1,12 +1,5 @@
-
-
-
 LoadYmInstrument:
-    push  af
-    ld  a, FM_INSTRUMENTS_BANK_INDEX
-    call  LoadBank
-    pop  af
-    ld  (ix+LEVEL),  a
+    ld  (ix+LEVEL), a
     ld  a, (PROCESSING_SFX) 
     or  a
     jr  z, $$computeLevel
@@ -128,6 +121,21 @@ $$mainValueCopyLoop:
     call  ApplyYmInput
 
     pop  de
+    ret
+
+LoadYmInstrumentBank:
+    ld  a, FM_INSTRUMENTS_BANK_INDEX
+    jp  LoadBank
+
+LoadYmInstrumentStandalone:
+	push af
+	call LoadYmInstrumentBank
+	pop af
+	
+LoadYmInstrumentAndRestoreBank:
+	call LoadYmInstrument
+	
+RestoreBank:
     ld  a, (PROCESSING_SFX)
     or  a
     jr  nz, $$loadSfxBank    
@@ -136,5 +144,4 @@ $$mainValueCopyLoop:
 $$loadSfxBank:
     ld  a, SFX_BANK_INDEX
 $$loadBank:    
-    call  LoadBank
-    ret
+    jp  LoadBank

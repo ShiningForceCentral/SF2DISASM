@@ -88,15 +88,16 @@ $$parsingEnd:
     ld  b, a
     ld  c, (ix+STEREO_PANNING)
     call  ApplyYm1Input
+	call LoadYmInstrumentBank
     ld  a, (ix+CHANNEL_FREE)
     or  a
     jr  nz, $$muteChannel
     ld  a, (ix+LEVEL)
-    jp  LoadYmInstrument  
+    jp  LoadYmInstrumentAndRestoreBank  
     
 $$muteChannel:    
     xor  a
-    jp  LoadYmInstrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 $$applyJumpCommand:
     ex  de, hl
@@ -117,7 +118,7 @@ $$checkNewLevel:
     inc  de
     ld  a, (de)
     and  0Fh    
-    call  LoadYmInstrument
+	call LoadYmInstrumentStandalone
     inc  de
     jp  $$parseByte
 
@@ -365,8 +366,9 @@ LoadYm1FrequencyRegister1:
     ld  a, (FADE_OUT_TIMER)
     or  a
     ret  nz
+	call LoadYmInstrumentBank
     ld  a, (ix+LEVEL)
-    jp  LoadYmInstrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 
 ParseYm2ChannelData:
@@ -451,15 +453,16 @@ $$parseByte:
     ld  b, a
     ld  c, (ix+STEREO_PANNING)
     call  ApplyYm2Input
+	call LoadYmInstrumentBank
     ld  a, (ix+CHANNEL_FREE)
     or  a
     jr  nz, $$muteChannel
     ld  a, (ix+LEVEL)
-    jp  LoadYmInstrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 $$muteChannel:
     xor  a
-    jp  LoadYmInstrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 $$applyJumpCommand:
     ex  de, hl
@@ -480,7 +483,7 @@ $$checkNewLevel:
     inc  de
     ld  a, (de)
     and  0Fh
-    call  LoadYmInstrument
+	call LoadYmInstrumentStandalone
     inc  de
     jp  $$parseByte
 
@@ -732,5 +735,6 @@ LoadYm2FrequencyRegister1:
     ld  a, (FADE_OUT_TIMER)
     or  a
     ret  nz
+	call LoadYmInstrumentBank
     ld  a, (ix+LEVEL)
-    jp  LoadYmInstrument
+    jp  LoadYmInstrumentAndRestoreBank
