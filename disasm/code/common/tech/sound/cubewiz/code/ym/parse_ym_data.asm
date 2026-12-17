@@ -136,7 +136,7 @@ $$checkVibrato:
 $$checkPanning:
     cp  0FAh
     jr  nz, $$checkNoteShift
-    call  SetYm1StereoPanning
+    call  SetYmStereoPanning
     jp  $$parseByte
 
 $$checkNoteShift:
@@ -499,7 +499,7 @@ $$checkVibrato:
 $$checkPanning:
     cp  0FAh
     jr  nz, $$checkNoteShift
-    call  SetYm2StereoPanning
+    call  SetYmStereoPanning
     jp  $$parseByte
 
 $$checkNoteShift:

@@ -89,7 +89,7 @@ $$checkKeyRelease:
 $$checkPanning:
     cp  0FAh
     jr  nz, $$checkLoopCommand
-    call  SetYm2StereoPanning
+    call  SetYmStereoPanning
     jp  $$parseByte
 
 $$checkLoopCommand: 
