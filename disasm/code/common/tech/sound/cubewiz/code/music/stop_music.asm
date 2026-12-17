@@ -9,19 +9,19 @@ StopMusic:
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
     ld  ix, MUSIC_CHANNEL_YM1
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+00h
     call  ApplyYm1ConditionalInput
     inc  (iy+0)
     xor  a
     ld  ix, MUSIC_CHANNEL_YM2
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+01h
     call  ApplyYm1ConditionalInput
     inc  (iy+0)
     xor  a
     ld  ix, MUSIC_CHANNEL_YM3
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+02h
     call  ApplyYm1ConditionalInput
     ld  a, 1
@@ -33,7 +33,7 @@ StopMusic:
     jr  z, $$skipYm4
     xor  a
     ld  ix, MUSIC_CHANNEL_YM4
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+04h
     call  ApplyYm1ConditionalInput
 $$skipYm4:
@@ -43,7 +43,7 @@ $$skipYm4:
     jr  z, $$skipYm5
     xor  a
     ld  ix, MUSIC_CHANNEL_YM5
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+05h
     call  ApplyYm1ConditionalInput
 $$skipYm5:
@@ -53,7 +53,7 @@ $$skipYm5:
     jr  z, $$skipYm6
     xor  a
     ld  ix, MUSIC_CHANNEL_YM6
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+06h
     call  ApplyYm1ConditionalInput
     jr  $$skipYm6

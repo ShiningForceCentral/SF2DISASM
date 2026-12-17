@@ -70,7 +70,7 @@ $$parseByte:
     or  a
     jr  nz, $$return  ; return if channel has  nothing  to do
     ld  a, (ix+LEVEL)
-    jp  LoadYm2Instrument ; else, load  note and return
+    jp  LoadYmInstrument ; else, load  note and return
 
 $$return:
     ret

@@ -92,11 +92,11 @@ $$parsingEnd:
     or  a
     jr  nz, $$muteChannel
     ld  a, (ix+LEVEL)
-    jp  LoadYm1Instrument  
+    jp  LoadYmInstrument  
     
 $$muteChannel:    
     xor  a
-    jp  LoadYm1Instrument
+    jp  LoadYmInstrument
 
 $$applyJumpCommand:
     ex  de, hl
@@ -117,7 +117,7 @@ $$checkNewLevel:
     inc  de
     ld  a, (de)
     and  0Fh    
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     inc  de
     jp  $$parseByte
 
@@ -366,7 +366,7 @@ LoadYm1FrequencyRegister1:
     or  a
     ret  nz
     ld  a, (ix+LEVEL)
-    jp  LoadYm1Instrument
+    jp  LoadYmInstrument
 
 
 ParseYm2ChannelData:
@@ -455,11 +455,11 @@ $$parseByte:
     or  a
     jr  nz, $$muteChannel
     ld  a, (ix+LEVEL)
-    jp  LoadYm2Instrument
+    jp  LoadYmInstrument
 
 $$muteChannel:
     xor  a
-    jp  LoadYm2Instrument
+    jp  LoadYmInstrument
 
 $$applyJumpCommand:
     ex  de, hl
@@ -480,7 +480,7 @@ $$checkNewLevel:
     inc  de
     ld  a, (de)
     and  0Fh
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     inc  de
     jp  $$parseByte
 
@@ -733,4 +733,4 @@ LoadYm2FrequencyRegister1:
     or  a
     ret  nz
     ld  a, (ix+LEVEL)
-    jp  LoadYm2Instrument
+    jp  LoadYmInstrument

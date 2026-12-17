@@ -80,28 +80,28 @@ UpdateYmInstrumentLevels:
     ld  (iy+0),  a
     ld  ix, MUSIC_CHANNEL_YM1
     ld  a, (ix+LEVEL)
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM2
     ld  a, (ix+LEVEL)
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM3
     ld  a, (ix+LEVEL)
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     xor  a
     ld  (iy+0),  a
     ld  a, 1
     ld  (CALL_YM_PART2), a
     ld  ix, MUSIC_CHANNEL_YM4
     ld  a, (ix+LEVEL)
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM5
     ld  a, (ix+LEVEL)
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     ld  ix, MUSIC_CHANNEL_YM6
     ld  a, (ix+LEVEL)
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     xor  a
     ret
