@@ -132,7 +132,4 @@ $$resetTimeCounter:
 
 $$continueNote:
     dec  (ix+TIME_COUNTER)
-    ld  a, (FADE_OUT_TIMER)
-    or  a
-    ret  nz ; TODO remove this timer check ?
     ret

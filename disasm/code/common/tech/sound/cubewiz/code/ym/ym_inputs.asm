@@ -24,7 +24,7 @@ ApplyYm1Input:
     ; send value c in register b of YM1
     ld  a, (YM1_REGISTER) 
     and  80h
-    jr  nz, ApplyYm1Input
+    jr  nz, ApplyYm1Input	; delay until YM clears the busy flag (80h)
     ld  a, b
     ld  (YM1_REGISTER),  a
     ld  a, c
@@ -48,7 +48,7 @@ ApplyYm2Input:
     ; send value c in register b of YM2
     ld  a, (YM2_REGISTER)
     and  80h
-    jr  nz, ApplyYm2Input
+    jr  nz, ApplyYm2Input	; delay until YM clears the busy flag (80h)
     ld  a, b
     ld  (YM2_REGISTER),  a
     ld  a, c
