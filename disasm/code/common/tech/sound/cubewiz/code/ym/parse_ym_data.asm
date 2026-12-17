@@ -107,7 +107,7 @@ $$checkNewInstrument:
     jr  nz, $$checkNewLevel
     inc  de
     ld  a, (de)
-    call  SetYm1ChannelInstrument
+	ld  (ix+YM_INSTRUMENT_ID), a 	; inlined from SetYm1ChannelInstrument
     inc  de
     jp  $$parseByte
 
@@ -470,7 +470,7 @@ $$checkNewInstrument:
     jr  nz, $$checkNewLevel
     inc  de
     ld  a, (de)
-    call  SetYm2ChannelInstrument
+    ld  (ix+YM_INSTRUMENT_ID), a 	; inlined from SetYm2ChannelInstrument
     inc  de
     jp  $$parseByte
 
