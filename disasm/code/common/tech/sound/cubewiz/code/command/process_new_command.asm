@@ -147,6 +147,9 @@ $$skipMusicChannelInit:
     ld  de, CHANNEL_DATA_SIZE
     add  ix, de
     djnz  $$initMusicChannelsLoop
+	; ------------------------------------------------
+	; FIXME: sometimes it seems panning is incorrect when starting a fresh music
+	; 		unroll loop so it is clearer I think
     ld  b, 2    ; loop two times
 $$activateStereoOutputsLoop:
     push  bc
@@ -162,6 +165,7 @@ $$activateStereoOutputsLoop:
     call  ApplyYmInput
     pop  bc
     djnz  $$activateStereoOutputsLoop
+	; ------------------------------------------------
     ld  a, 0C0h
     ld  (MUSIC_CHANNEL_YM1+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM2+STEREO_PANNING), a
