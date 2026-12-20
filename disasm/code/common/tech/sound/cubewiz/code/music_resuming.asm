@@ -85,6 +85,9 @@ ResumeMusic:
     
 	; Restore panning
 
+	; ---------------------------------------------
+	; TODO: en faire une routine et l'appeler aussi quand une music démarre fraichement
+	
 	; YM 1 (1st register)
     ld  b, YMREG_PANNING
     ld  a, (MUSIC_CHANNEL_YM1+STEREO_PANNING)
@@ -120,7 +123,14 @@ ResumeMusic:
     ld  a, (MUSIC_CHANNEL_YM6+STEREO_PANNING)
     ld  c, a
     call  ApplyYm2ConditionalInput
+	; -----------------------------------------------
     
+	; (Temporary because fade-in will call this)
+	ld  hl, OUTPUT_LEVEL
+    ld  a, 0Fh
+    ld  (hl), a
+	call  UpdateYmInstrumentLevels
+	
     pop  hl
     pop  de
     ret
