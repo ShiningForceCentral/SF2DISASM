@@ -23,7 +23,7 @@ $$ym1VolumeDownLoop:
     ld  a, 4
     ld  (CALL_YM_PART2), a
     ld  bc, (YMREG_TOTAL_LEVEL<<8)+7Fh  ; set Total Level to smallest amplitude
-    ld  d, 4
+    ld  d, a
 $$ym2VolumeDownLoop:
     call  ApplyYm2Input
     inc  b

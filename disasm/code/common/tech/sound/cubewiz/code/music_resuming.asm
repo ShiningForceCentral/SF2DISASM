@@ -25,6 +25,43 @@ SaveMusic:
     pop  de
     ret
 
+UpdateMusicStereo:
+	; YM 1 (1st register)
+    ld  b, YMREG_PANNING
+    ld  a, (MUSIC_CHANNEL_YM1+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 2
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM2+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 3
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM3+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 4 (2nd register)
+    ld  b, YMREG_PANNING
+    ld  a, (MUSIC_CHANNEL_YM4+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+
+	; YM 5
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM5+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+
+	; YM 6
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM6+STEREO_PANNING)
+    ld  c, a
+    jp  ApplyYm2ConditionalInput
+
 ResumeMusic:    
     push  de   
     push  hl 
@@ -84,47 +121,8 @@ ResumeMusic:
     ld  (DAC_LAST_OFFSET+1), a
     
 	; Restore panning
+	call  UpdateMusicStereo
 
-	; ---------------------------------------------
-	; TODO: en faire une routine et l'appeler aussi quand une music démarre fraichement
-	
-	; YM 1 (1st register)
-    ld  b, YMREG_PANNING
-    ld  a, (MUSIC_CHANNEL_YM1+STEREO_PANNING)
-    ld  c, a
-    call  ApplyYm1ConditionalInput
-
-	; YM 2
-	inc b
-    ld  a, (MUSIC_CHANNEL_YM2+STEREO_PANNING)
-    ld  c, a
-    call  ApplyYm1ConditionalInput
-
-	; YM 3
-	inc b
-    ld  a, (MUSIC_CHANNEL_YM3+STEREO_PANNING)
-    ld  c, a
-    call  ApplyYm1ConditionalInput
-
-	; YM 4 (2nd register)
-    ld  b, YMREG_PANNING
-    ld  a, (MUSIC_CHANNEL_YM4+STEREO_PANNING)
-    ld  c, a
-    call  ApplyYm2ConditionalInput
-
-	; YM 5
-	inc b
-    ld  a, (MUSIC_CHANNEL_YM5+STEREO_PANNING)
-    ld  c, a
-    call  ApplyYm2ConditionalInput
-
-	; YM 6
-	inc b
-    ld  a, (MUSIC_CHANNEL_YM6+STEREO_PANNING)
-    ld  c, a
-    call  ApplyYm2ConditionalInput
-	; -----------------------------------------------
-    
 	; (Temporary because fade-in will call this)
 	ld  hl, OUTPUT_LEVEL
     ld  a, 0Fh

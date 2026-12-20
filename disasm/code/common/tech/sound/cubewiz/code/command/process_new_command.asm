@@ -147,25 +147,8 @@ $$skipMusicChannelInit:
     ld  de, CHANNEL_DATA_SIZE
     add  ix, de
     djnz  $$initMusicChannelsLoop
-	; ------------------------------------------------
-	; FIXME: sometimes it seems panning is incorrect when starting a fresh music
-	; 		unroll loop so it is clearer I think
-    ld  b, 2    ; loop two times
-$$activateStereoOutputsLoop:
-    push  bc
-    ld  a, b
-    dec  a
-    ld  (CALL_YM_PART2), a ; set to $04 when managing YM4,5,6 channels, to call part 2 of YM
-	ld  b, YMREG_PANNING
-	ld  c, 0C0h  ; activate left and right sound outputs for each channel
-    call  ApplyYmInput
-    inc  b
-    call  ApplyYmInput
-    inc  b
-    call  ApplyYmInput
-    pop  bc
-    djnz  $$activateStereoOutputsLoop
-	; ------------------------------------------------
+
+	; Make sure all music channels initial state is to output to both sides
     ld  a, 0C0h
     ld  (MUSIC_CHANNEL_YM1+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM2+STEREO_PANNING), a
@@ -173,6 +156,7 @@ $$activateStereoOutputsLoop:
     ld  (MUSIC_CHANNEL_YM4+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM5+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM6+STEREO_PANNING), a
+	call  UpdateMusicStereo
     ld  a, 0FEh  ; DAC playback init command
     ld  (NEW_SAMPLE), a
     call  LoadYmTimerB
