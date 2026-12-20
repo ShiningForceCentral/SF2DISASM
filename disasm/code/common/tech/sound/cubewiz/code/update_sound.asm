@@ -79,24 +79,31 @@ $$doUpdate:
           
     call  LoadYmTimerB
     ld  iy, CURRENT_CHANNEL
+	
     xor  a
     ld  (PROCESSING_SFX), a
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
-    call  ParseYm1ChannelData
+	ld  ix, MUSIC_CHANNEL_YM1
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm1ChannelData
+	ld  ix, MUSIC_CHANNEL_YM2
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm1ChannelData
-    ld  a, 1
+	ld  ix, MUSIC_CHANNEL_YM3
+    call  ParseYmChannelData
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
-    call  ParseYm2ChannelData
+    ld  ix, MUSIC_CHANNEL_YM4
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm2ChannelData
+    ld  ix, MUSIC_CHANNEL_YM5
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm6DacChannelData
+    ld  ix, MUSIC_CHANNEL_YM6
+    call  ParseMusicDacChannelData
     xor  a
     ld  (iy+0),  a
     call  ParsePsgToneData
@@ -115,20 +122,26 @@ $$doUpdate:
     xor  a
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
-    call  ParseYm1ChannelData
+	ld  ix, SFX_CHANNEL_YM1
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm1ChannelData
+	ld  ix, SFX_CHANNEL_YM2
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm1ChannelData
-    ld  a, 1
+	ld  ix, SFX_CHANNEL_YM3
+    call  ParseYmChannelData
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
-    call  ParseYm2ChannelData
+	ld  ix, SFX_CHANNEL_YM4
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm2ChannelData
+	ld  ix, SFX_CHANNEL_YM5
+    call  ParseYmChannelData
     inc  (iy+0)
-    call  ParseYm6DacChannelData
+	ld  ix, SFX_CHANNEL_YM6
+    call  ParseSfxDacChannelData
     xor  a
     ld  (iy+0),  a
     call  ParsePsgToneData

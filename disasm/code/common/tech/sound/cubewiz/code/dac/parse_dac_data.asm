@@ -1,20 +1,16 @@
 
 
+; This routine requires:
+; - ix to be loaded to the proper RAM location (MUSIC_CHANNEL_YM6 or SFX_CHANNEL_YM6)
+; - iy to point to CURRENT_CHANNEL and hold the index 2
 
-ParseYm6DacChannelData:
-    ld  ix, MUSIC_CHANNEL_YM6
-    ld  a, (PROCESSING_SFX) 
-    or  a
-    jr  z, $$checkFmMode
-    ld  de, CHANNEL_DATA_SIZE*10 ; point to SFX channel data instead
-    add  ix, de
-    jr  $$checkChannelFree
-
-$$checkFmMode:
+ParseMusicDacChannelData:
+	; The only difference with SFX DAC routine is that we check if we are using YM6 in FM mode
     ld  a, (MUSIC_YM6_FM_MODE)
     or  a  
-    jp  nz, ParseYm2ChannelData
+    jp  nz, ParseYmChannelData
 
+ParseSfxDacChannelData:
 $$checkChannelFree:
     ld  a, (ix+CHANNEL_FREE)
     or  a

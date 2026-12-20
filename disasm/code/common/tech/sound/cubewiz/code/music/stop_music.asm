@@ -28,7 +28,7 @@ StopMusic:
     call  LoadYmInstrument
     ld  bc, (YMREG_KEY_ON_OFF<<8)+02h
     call  ApplyYm1ConditionalInput
-    ld  a, 1
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
