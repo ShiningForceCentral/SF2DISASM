@@ -155,7 +155,7 @@ $$activateStereoOutputsLoop:
     push  bc
     ld  a, b
     dec  a
-    ld  (CALL_YM_PART2), a ; set to $01 when managing YM4,5,6 channels, to call part 2 of YM
+    ld  (CALL_YM_PART2), a ; set to $04 when managing YM4,5,6 channels, to call part 2 of YM
 	ld  b, YMREG_PANNING
 	ld  c, 0C0h  ; activate left and right sound outputs for each channel
     call  ApplyYmInput

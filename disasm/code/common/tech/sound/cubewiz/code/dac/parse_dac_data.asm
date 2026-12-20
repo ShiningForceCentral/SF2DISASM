@@ -8,7 +8,7 @@ ParseMusicDacChannelData:
 	; The only difference with SFX DAC routine is that we check if we are using YM6 in FM mode
     ld  a, (MUSIC_YM6_FM_MODE)
     or  a  
-    jp  nz, ParseYmChannelData
+    jp  nz, ParseYm2ChannelData
 
 ParseSfxDacChannelData:
 $$checkChannelFree:
