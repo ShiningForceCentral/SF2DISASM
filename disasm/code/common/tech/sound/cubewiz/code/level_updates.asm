@@ -101,6 +101,7 @@ UpdateYmInstrumentLevels:
     ld  ix, MUSIC_CHANNEL_YM5
     ld  a, (ix+LEVEL)
     call  LoadYmInstrument
+    inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM6
     ld  a, (ix+LEVEL)
     call  LoadYmInstrument
