@@ -72,38 +72,38 @@ PCM_SAMPLE_ENTRIES_OPTIMIZED:
       dw  0391h, 0E5B8h
     db 11, PCM_BANK_8_INDEX
       dw  1528h, 0E949h
-    db 16, PCM_BANK_7_INDEX
-      dw  0322h,  8000h
-    db 21, PCM_BANK_7_INDEX
-      dw  05D0h,  8322h
-    db 30, PCM_BANK_7_INDEX
-      dw  02AEh,  8644h
-    db 37, PCM_BANK_7_INDEX
-      dw  02AEh,  8644h
     db 11, PCM_BANK_7_INDEX
-      dw  08F4h,  88F2h
+      dw  08F4h,  8000h
     db 10, PCM_BANK_7_INDEX
-      dw  0432h,  91E6h
+      dw  0432h,  88F4h
     db 10, PCM_BANK_7_INDEX
-      dw  04CBh,  8D14h
+      dw  04CBh,  8422h
     db 10, PCM_BANK_7_INDEX
-      dw  074Eh,  9618h
+      dw  074Eh,  8D26h
+    db 30, PCM_BANK_7_INDEX
+      dw  02AEh,  9474h
     db 16, PCM_BANK_7_INDEX
-      dw  03E0h,  9D66h
+      dw  0322h,  9722h
     db 16, PCM_BANK_7_INDEX
-      dw  05ECh, 0A146h
+      dw  03E0h,  9A44h
+    db 16, PCM_BANK_7_INDEX
+      dw  05ECh,  9E24h
     db 26, PCM_BANK_7_INDEX
-      dw  02AEh,  8644h
-    db  7, PCM_BANK_7_INDEX
-      dw  11B5h, 0A732h
-    db  7, PCM_BANK_7_INDEX
-      dw  1F29h, 0B8E7h
-    db  7, PCM_BANK_7_INDEX
-      dw  064Ch, 0D810h
-    db  7, PCM_BANK_7_INDEX
-      dw  0D2Fh, 0DE5Ch
-    db  7, PCM_BANK_6_INDEX
-      dw  1AE3h,  8000h
+      dw  02AEh,  9474h
+    db 37, PCM_BANK_7_INDEX
+      dw  02AEh,  9474h
+    db 18, PCM_BANK_7_INDEX
+      dw  09C3h, 0A410h
+    db 18, PCM_BANK_7_INDEX
+      dw  112Dh, 0ADD3h
+    db 18, PCM_BANK_7_INDEX
+      dw  0379h, 0BF00h
+    db 18, PCM_BANK_7_INDEX
+      dw  0744h, 0C279h
+    db 18, PCM_BANK_7_INDEX
+      dw  0ED2h, 0C9BDh
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
       dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
