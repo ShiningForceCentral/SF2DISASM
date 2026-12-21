@@ -14,7 +14,7 @@
 		dw Music_38
 		dw Music_39
 		dw Music_40
-		dw Music_41
+		dw Music_64
 		dw Music_44
 		dw Music_44
 		dw Music_44
@@ -23,8 +23,8 @@
 		include "music35.asm"
 		include "music36.asm"
 		include "music37.asm"
-		include "music38.asm"
+		include "music38.asm"	; [CUSTOM] Guardia(na) Castle
 		include "music39.asm"
 		include "music40.asm"
-		include "music41.asm"
+		include "music41.asm"	; [CUSTOM] Choose a Path
 		include "music44.asm"

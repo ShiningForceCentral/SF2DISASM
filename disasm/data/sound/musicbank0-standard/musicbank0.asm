@@ -38,14 +38,13 @@
 		dw Music_32
 		dw Music_32
 		dw Music_32
-		include "music01.asm"	; [CUSTOM] Test Silence
-		include "music02.asm"	; [CUSTOM] Test Note Length
-		include "music03.asm"	; [CUSTOM] Test Basic
-		include "music04.asm"	; [CUSTOM] Test Tricky Loop
-		include "music05.asm"	; [CUSTOM] Test Illegal Volume Ramp
-		include "music06.asm"	; [CUSTOM] Test Sample
-		include "music07.asm"	; [CUSTOM] Test Effects
-		include "music08.asm"	; [CUSTOM] Test PSG
+		include "music01.asm"	; [CUSTOM] Recruitment
+		include "music02.asm"
+		include "music03.asm"
+		include "music05.asm"
+		include "music06.asm"
+		include "music07.asm"
+		include "music08.asm"	; [CUSTOM] Town Theme Deluxe
 		include "music09.asm"
 		include "music10.asm"
 		include "music11.asm"
@@ -56,11 +55,11 @@
 		include "music17.asm"
 		include "music18.asm"
 		include "music19.asm"
-		include "music20.asm"	; [CUSTOM] Obviously Town Theme
-		include "music21.asm"	; [CUSTOM] Maker's Ruin
-		include "music22.asm"	; [CUSTOM] L1 Battle
-		include "music23.asm"	; [CUSTOM] SF1 Attack
-		include "music24.asm"	; [CUSTOM] First Area
+		include "music20.asm"
+		include "music21.asm"
+		include "music22.asm"
+		include "music23.asm"
+		include "music24.asm"
 		include "music25.asm"
 		include "music26.asm"
 		include "music27.asm"

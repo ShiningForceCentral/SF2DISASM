@@ -36,90 +36,90 @@ PCM_SAMPLE_ENTRIES_OPTIMIZED:
       dw  1DA3h, 0D68Eh
     db 33, PCM_BANK_0_INDEX
       dw  1DA3h, 0D68Eh
-    db 14, PCM_BANK_9_INDEX
-      dw  0951h,  8000h
-    db 14, PCM_BANK_9_INDEX
-      dw  0F0Ah,  8951h
-    db 16, PCM_BANK_9_INDEX
-      dw  0322h,  985Bh
-    db 21, PCM_BANK_9_INDEX
-      dw  05D0h,  9B7Dh
-    db 30, PCM_BANK_9_INDEX
-      dw  02AEh,  9E9Fh
-    db 37, PCM_BANK_9_INDEX
-      dw  02AEh,  9E9Fh
-    db 11, PCM_BANK_9_INDEX
-      dw  08F4h, 0A14Dh
-    db 10, PCM_BANK_9_INDEX
-      dw  0432h, 0AA41h
-    db 10, PCM_BANK_9_INDEX
-      dw  04CBh, 0A56Fh
-    db 10, PCM_BANK_9_INDEX
-      dw  074Eh, 0AE73h
-    db 16, PCM_BANK_9_INDEX
-      dw  03E0h, 0B5C1h
-    db 16, PCM_BANK_9_INDEX
-      dw  05ECh, 0B9A1h
-    db 26, PCM_BANK_9_INDEX
-      dw  02AEh,  9E9Fh
     db 18, PCM_BANK_9_INDEX
-      dw  260Ah, 0BF8Dh
+      dw  260Ah,  8000h
     db 19, PCM_BANK_9_INDEX
-      dw  260Ah, 0BF8Dh
+      dw  260Ah,  8000h
     db 21, PCM_BANK_9_INDEX
-      dw  260Ah, 0BF8Dh
+      dw  260Ah,  8000h
     db 23, PCM_BANK_9_INDEX
-      dw  260Ah, 0BF8Dh
+      dw  260Ah,  8000h
     db 17, PCM_BANK_9_INDEX
-      dw  0F44h, 0E597h
+      dw  0F44h, 0A60Ah
     db 35, PCM_BANK_9_INDEX
-      dw  0F44h, 0E597h
+      dw  0F44h, 0A60Ah
     db 25, PCM_BANK_9_INDEX
-      dw  0F44h, 0E597h
-    db 27, PCM_BANK_8_INDEX
-      dw  0BC5h,  8000h
-    db 14, PCM_BANK_8_INDEX
-      dw  1534h,  8BC5h
+      dw  0F44h, 0A60Ah
+    db 27, PCM_BANK_9_INDEX
+      dw  0BC5h, 0B54Eh
+    db 14, PCM_BANK_9_INDEX
+      dw  1534h, 0C113h
     db 21, PCM_BANK_8_INDEX
-      dw  2D25h, 0A0F9h
-    db 39, PCM_BANK_8_INDEX
-      dw  0F44h, 0CE1Eh
-    db 39, PCM_BANK_8_INDEX
-      dw  0F44h, 0DD62h
-    db 39, PCM_BANK_8_INDEX
-      dw  0F44h, 0ECA6h
-    db 14, PCM_BANK_9_INDEX
-      dw  03BAh, 0F4DBh
-    db 14, PCM_BANK_9_INDEX
-      dw  070Eh, 0F895h
+      dw  2D25h,  8000h
+    db 11, PCM_BANK_9_INDEX
+      dw  1E70h, 0D647h
+    db 11, PCM_BANK_8_INDEX
+      dw  140Eh, 0AD25h
+    db 11, PCM_BANK_8_INDEX
+      dw  14FFh, 0C133h
+    db 11, PCM_BANK_9_INDEX
+      dw  0974h, 0F4B7h
+    db 11, PCM_BANK_8_INDEX
+      dw  06F5h, 0D632h
     db 14, PCM_BANK_8_INDEX
-      dw  03A5h, 0FBEAh
-    db 17, PCM_BANK_7_INDEX
-      dw  13B3h,  8000h
-    db 20, PCM_BANK_7_INDEX
-      dw  13B3h,  8000h
-    db 14, PCM_BANK_7_INDEX
-      dw  13B3h,  8000h
-    db 17, PCM_BANK_9_INDEX
-      dw  0300h,  985Bh
-    db 30, PCM_BANK_9_INDEX
-      dw  01ECh,  9E9Fh
-    db 17, PCM_BANK_8_INDEX
-      dw  0F44h, 0CE1Eh
-    db 25, PCM_BANK_8_INDEX
-      dw  0F44h, 0CE1Eh
-    db 35, PCM_BANK_8_INDEX
-      dw  0F44h, 0CE1Eh
-    db 25, PCM_BANK_7_INDEX
-      dw  0AD2h,  93B3h
-    db 25, PCM_BANK_7_INDEX
-      dw  05F4h,  9E85h
-    db 14, PCM_BANK_7_INDEX
-      dw  0D3Ah, 0A479h
-    db 14, PCM_BANK_7_INDEX
-      dw  0E1Eh, 0B1B3h
-    db 14, PCM_BANK_7_INDEX
-      dw  0ECAh, 0BFD1h
+      dw  0891h, 0DD27h
+    db 18, PCM_BANK_8_INDEX
+      dw  0391h, 0E5B8h
+    db 11, PCM_BANK_8_INDEX
+      dw  1528h, 0E949h
+    db 16, PCM_BANK_7_INDEX
+      dw  0322h,  8000h
+    db 21, PCM_BANK_7_INDEX
+      dw  05D0h,  8322h
+    db 30, PCM_BANK_7_INDEX
+      dw  02AEh,  8644h
+    db 37, PCM_BANK_7_INDEX
+      dw  02AEh,  8644h
+    db 11, PCM_BANK_7_INDEX
+      dw  08F4h,  88F2h
+    db 10, PCM_BANK_7_INDEX
+      dw  0432h,  91E6h
+    db 10, PCM_BANK_7_INDEX
+      dw  04CBh,  8D14h
+    db 10, PCM_BANK_7_INDEX
+      dw  074Eh,  9618h
+    db 16, PCM_BANK_7_INDEX
+      dw  03E0h,  9D66h
+    db 16, PCM_BANK_7_INDEX
+      dw  05ECh, 0A146h
+    db 26, PCM_BANK_7_INDEX
+      dw  02AEh,  8644h
+    db 24, PCM_BANK_7_INDEX
+      dw  07DCh, 0A732h
+    db 24, PCM_BANK_7_INDEX
+      dw  0DD5h, 0AF0Eh
+    db 24, PCM_BANK_7_INDEX
+      dw  02CBh, 0BCE3h
+    db 24, PCM_BANK_7_INDEX
+      dw  05DAh, 0BFAEh
+    db 24, PCM_BANK_7_INDEX
+      dw  0BEFh, 0C588h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
       dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
