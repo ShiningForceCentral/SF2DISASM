@@ -94,16 +94,16 @@ PCM_SAMPLE_ENTRIES_OPTIMIZED:
       dw  05ECh, 0A146h
     db 26, PCM_BANK_7_INDEX
       dw  02AEh,  8644h
-    db 24, PCM_BANK_7_INDEX
-      dw  07DCh, 0A732h
-    db 24, PCM_BANK_7_INDEX
-      dw  0DD5h, 0AF0Eh
-    db 24, PCM_BANK_7_INDEX
-      dw  02CBh, 0BCE3h
-    db 24, PCM_BANK_7_INDEX
-      dw  05DAh, 0BFAEh
-    db 24, PCM_BANK_7_INDEX
-      dw  0BEFh, 0C588h
+    db  7, PCM_BANK_7_INDEX
+      dw  11B5h, 0A732h
+    db  7, PCM_BANK_7_INDEX
+      dw  1F29h, 0B8E7h
+    db  7, PCM_BANK_7_INDEX
+      dw  064Ch, 0D810h
+    db  7, PCM_BANK_7_INDEX
+      dw  0D2Fh, 0DE5Ch
+    db  7, PCM_BANK_6_INDEX
+      dw  1AE3h,  8000h
     db  0, PCM_BANK_9_INDEX
       dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
