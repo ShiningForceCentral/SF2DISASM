@@ -103,12 +103,16 @@ $$doUpdate:
     call  ParseMusicDacChannelData
     xor  a
     ld  (iy+0),  a
+    ld  ix, MUSIC_CHANNEL_PSG1
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_PSG2
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_PSG3
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_NOISE
     call  ParsePsgNoiseData
     
     ; SFX Update
@@ -141,14 +145,18 @@ $$doUpdate:
     call  ParseSfxDacChannelData
     xor  a
     ld  (iy+0),  a
+    ld  ix, SFX_CHANNEL_PSG1
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, SFX_CHANNEL_PSG2
     call  ParsePsgToneData    
     inc  (iy+0)
+    ld  ix, SFX_CHANNEL_PSG3
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, SFX_CHANNEL_NOISE
     call  ParsePsgNoiseData    
-    ld  a, 0
+    xor  a
     ld  (PROCESSING_SFX), a
     ret
 

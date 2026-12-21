@@ -69,7 +69,7 @@ SFX_CHANNEL_PSG2:
     db 0, 0, 0, 1, 0Eh, 0, 1, 24, 0, 0, 0
     dw PITCH_EFFECT_0
     align  20h,0
-SFX_CHANNEL_YPSG3:
+SFX_CHANNEL_PSG3:
     db 0, 0, 0, 1, 0Eh, 0, 1, 24, 0, 0, 0
     dw PITCH_EFFECT_0
     align  20h,0

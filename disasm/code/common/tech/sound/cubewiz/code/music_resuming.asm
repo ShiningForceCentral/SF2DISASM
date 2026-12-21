@@ -7,7 +7,7 @@ DeactivateResuming:
     ret
 
 ActivateResuming:        
-    ld  a, 0
+    xor  a
     ld  (RESUMING_DEACTIVATED), a
     ret
 
