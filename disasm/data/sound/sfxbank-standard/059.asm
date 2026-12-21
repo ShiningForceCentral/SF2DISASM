@@ -6,6 +6,7 @@ CSFX_0:		; [CUSTOM] Thunderbreath2
 
 CSFX_0_Channel_3:
 		waitL 1
+		stereo 0C0h
 		inst 68
 		vol 15
 		vibrato 00h
@@ -34,6 +35,7 @@ CSFX_0_Channel_3:
 		noteL Fs2,6
 		channel_end
 CSFX_0_Channel_4:
+		stereo 0C0h
 		inst 64
 		vol 15
 		vibrato 00h
