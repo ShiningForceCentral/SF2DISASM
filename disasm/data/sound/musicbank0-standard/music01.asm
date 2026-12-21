@@ -938,114 +938,114 @@ Music_1_Channel_5:
 		stereo 0C0h
 		sample  45
 		sample  45
-		sampleL 46,24
+		sampleL 29,24
 		mainLoopStart
 		setRelease 0
-		sampleL 47,24
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sampleL 47,12
-		sample  48
-		sampleL 47,24
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sampleL 47,12
-		stereo 80h
-		sampleL 45,6
-		sample  45
-		stereo 40h
-		sample  45
-		sample  45
-		stereo 0C0h
-		sample  45
-		sample  45
 		sampleL 46,24
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sample  47
-		sampleL 47,12
-		sample  48
-		sampleL 47,24
-		sample  47
-		sample  47
-		sample  47
-		stereo 40h
-		sampleL 45,12
-		sampleL 45,3
-		stereo 80h
-		sample  45
-		sampleL 45,6
-		sampleL 45,24
-		stereo 40h
-		sampleL 45,6
-		sampleL 45,3
-		stereo 80h
-		sample  45
-		sampleL 45,12
-		sampleL 45,6
-		sample  45
-		stereo 40h
-		sample  45
-		sample  45
-		stereo 0C0h
-		sampleL 46,24
-		sample  48
-		sampleL 47,12
-		sample  47
-		sampleL 48,24
-		sampleL 47,12
-		sample  47
-		sample  48
-		sampleL 47,24
-		sampleL 47,12
-		sample  48
-		sample  47
-		stereo 80h
-		sampleL 49,24
-		stereo 0C0h
-		sample  48
-		sampleL 47,12
-		sample  47
-		sample  48
-		stereo 40h
-		sampleL 46,24
-		stereo 0C0h
-		sampleL 47,12
-		sample  48
-		sample  47
-		stereo 80h
-		sampleL 45,24
-		stereo 40h
-		sample  49
-		stereo 0C0h
 		sample  46
-		sample  48
-		sampleL 47,12
+		sample  46
+		sample  46
+		sample  46
+		sample  46
+		sampleL 46,12
 		sample  47
-		sampleL 48,24
-		sampleL 47,12
+		sampleL 46,24
+		sample  46
+		sample  46
+		sample  46
+		sample  46
+		sample  46
+		sampleL 46,12
+		stereo 80h
+		sampleL 45,6
+		sample  45
+		stereo 40h
+		sample  45
+		sample  45
+		stereo 0C0h
+		sample  45
+		sample  45
+		sampleL 29,24
+		sample  46
+		sample  46
+		sample  46
+		sample  46
+		sample  46
+		sample  46
+		sampleL 46,12
 		sample  47
-		sample  48
+		sampleL 46,24
+		sample  46
+		sample  46
+		sample  46
+		stereo 40h
+		sampleL 45,12
+		sampleL 45,3
+		stereo 80h
+		sample  45
+		sampleL 45,6
+		sampleL 45,24
+		stereo 40h
+		sampleL 45,6
+		sampleL 45,3
+		stereo 80h
+		sample  45
+		sampleL 45,12
+		sampleL 45,6
+		sample  45
+		stereo 40h
+		sample  45
+		sample  45
+		stereo 0C0h
+		sampleL 29,24
+		sample  47
+		sampleL 46,12
+		sample  46
 		sampleL 47,24
-		sampleL 47,12
+		sampleL 46,12
+		sample  46
+		sample  47
+		sampleL 46,24
+		sampleL 46,12
+		sample  47
+		sample  46
+		stereo 80h
+		sampleL 29,24
+		stereo 0C0h
+		sample  47
+		sampleL 46,12
+		sample  46
+		sample  47
+		stereo 40h
+		sampleL 29,24
+		stereo 0C0h
+		sampleL 46,12
+		sample  47
+		sample  46
+		stereo 80h
+		sampleL 45,24
+		stereo 40h
+		sample  29
+		stereo 0C0h
+		sample  29
+		sample  47
+		sampleL 46,12
+		sample  46
+		sampleL 47,24
+		sampleL 46,12
+		sample  46
+		sample  47
+		sampleL 46,24
+		sampleL 46,12
 		countedLoopStart 1
-		sampleL 48,24
-		sampleL 47,12
-		sample  47
-		countedLoopEnd
-		sample  48
 		sampleL 47,24
-		sampleL 47,12
-		sample  48
+		sampleL 46,12
+		sample  46
+		countedLoopEnd
+		sample  47
+		sampleL 46,24
+		sampleL 46,12
+		sample  47
 		stereo 80h
 		sampleL 45,6
 		sample  45
@@ -1069,89 +1069,89 @@ Music_1_Channel_5:
 		sample  45
 		sample  45
 		stereo 0C0h
-		sampleL 46,24
-		sample  48
-		sampleL 47,12
+		sampleL 29,24
 		sample  47
-		sample  48
-		sampleL 46,24
-		sampleL 47,12
-		sampleL 48,24
-		sampleL 47,12
-		sample  47
-		sampleL 48,24
-		sample  46
-		sample  46
 		sampleL 46,12
-		sampleL 46,24
 		sample  46
-		stereo 40h
-		sampleL 45,12
-		sample  45
-		stereo 80h
-		sampleL 45,6
-		sample  45
-		sample  45
-		sample  45
-		stereo 40h
-		sample  45
-		sample  45
-		sample  45
-		sample  45
-		stereo 0C0h
-		sample  45
-		sample  45
-		sampleL 46,24
-		sample  48
-		sampleL 47,12
 		sample  47
-		sample  48
-		sampleL 46,24
-		sampleL 47,12
-		sampleL 48,24
-		sampleL 47,12
-		sample  47
-		sampleL 48,24
-		sample  46
-		sample  48
-		sampleL 47,12
-		sample  47
-		sample  48
-		sampleL 46,24
-		stereo 40h
-		sampleL 45,12
-		sample  45
-		stereo 80h
-		sampleL 45,6
-		sample  45
-		stereo 40h
-		sample  45
-		sample  45
-		stereo 80h
-		sample  45
-		sample  45
-		stereo 40h
-		sample  45
-		sample  45
-		stereo 0C0h
-		sample  45
-		sample  45
-		sampleL 46,24
-		sample  48
-		sampleL 47,12
-		sample  47
-		sample  48
-		sampleL 46,24
-		sampleL 47,12
-		sampleL 48,24
-		sampleL 47,12
-		sample  47
-		sampleL 48,24
-		sample  46
-		sample  46
+		sampleL 29,24
 		sampleL 46,12
-		sampleL 46,24
+		sampleL 47,24
+		sampleL 46,12
 		sample  46
+		sampleL 47,24
+		sample  29
+		sample  29
+		sampleL 29,12
+		sampleL 29,24
+		sample  29
+		stereo 40h
+		sampleL 45,12
+		sample  45
+		stereo 80h
+		sampleL 45,6
+		sample  45
+		sample  45
+		sample  45
+		stereo 40h
+		sample  45
+		sample  45
+		sample  45
+		sample  45
+		stereo 0C0h
+		sample  45
+		sample  45
+		sampleL 29,24
+		sample  47
+		sampleL 46,12
+		sample  46
+		sample  47
+		sampleL 29,24
+		sampleL 46,12
+		sampleL 47,24
+		sampleL 46,12
+		sample  46
+		sampleL 47,24
+		sample  29
+		sample  47
+		sampleL 46,12
+		sample  46
+		sample  47
+		sampleL 29,24
+		stereo 40h
+		sampleL 45,12
+		sample  45
+		stereo 80h
+		sampleL 45,6
+		sample  45
+		stereo 40h
+		sample  45
+		sample  45
+		stereo 80h
+		sample  45
+		sample  45
+		stereo 40h
+		sample  45
+		sample  45
+		stereo 0C0h
+		sample  45
+		sample  45
+		sampleL 29,24
+		sample  47
+		sampleL 46,12
+		sample  46
+		sample  47
+		sampleL 29,24
+		sampleL 46,12
+		sampleL 47,24
+		sampleL 46,12
+		sample  46
+		sampleL 47,24
+		sample  29
+		sample  29
+		sampleL 29,12
+		sampleL 29,24
+		sample  29
 		stereo 40h
 		sampleL 45,12
 		sample  45
@@ -1168,23 +1168,23 @@ Music_1_Channel_5:
 		stereo 0C0h
 		sampleL 45,6
 		sample  45
-		sampleL 46,24
-		sample  48
-		sampleL 47,12
+		sampleL 29,24
 		sample  47
-		sampleL 48,24
+		sampleL 46,12
+		sample  46
+		sampleL 47,24
+		sample  46
 		sample  47
-		sample  48
-		sampleL 47,12
+		sampleL 46,12
+		sample  46
 		sample  47
-		sample  48
+		sample  46
+		sampleL 29,24
 		sample  47
-		sampleL 46,24
-		sample  48
-		sampleL 47,12
+		sampleL 46,12
+		sample  46
 		sample  47
-		sample  48
-		sample  47
+		sample  46
 		stereo 80h
 		sampleL 45,3
 		sampleL 45,9
@@ -1192,7 +1192,7 @@ Music_1_Channel_5:
 		sampleL 45,12
 		sample  45
 		stereo 0C0h
-		sampleL 46,24
+		sampleL 29,24
 		stereo 40h
 		sampleL 45,3
 		sampleL 45,9
@@ -1202,14 +1202,14 @@ Music_1_Channel_5:
 		sample  45
 		stereo 0C0h
 		sustain
-		sampleL 46,255
+		sampleL 29,255
 		waitL 33
 		setRelease 0
-		sampleL 47,24
-		sample  47
-		sample  47
-		sample  47
-		sample  47
+		sampleL 46,24
+		sample  46
+		sample  46
+		sample  46
+		sample  46
 		mainLoopEnd
 Music_1_Channel_6:
 		psgInst 0

@@ -95,13 +95,13 @@ PCM_SAMPLE_ENTRIES_OPTIMIZED:
     db 18, PCM_BANK_7_INDEX
       dw  09C3h, 0A410h
     db 18, PCM_BANK_7_INDEX
-      dw  112Dh, 0ADD3h
+      dw  0379h, 0ADD3h
     db 18, PCM_BANK_7_INDEX
-      dw  0379h, 0BF00h
-    db 18, PCM_BANK_7_INDEX
-      dw  0744h, 0C279h
-    db 18, PCM_BANK_7_INDEX
-      dw  0ED2h, 0C9BDh
+      dw  0744h, 0B14Ch
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
+    db  0, PCM_BANK_9_INDEX
+      dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
       dw  0000h,  8000h
     db  0, PCM_BANK_9_INDEX
