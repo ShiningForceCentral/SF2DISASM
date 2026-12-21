@@ -19,18 +19,15 @@ $$applyDacEnable:
     ld  hl, FADE_IN_TIMER
     inc  (hl)
     ld  a, (FADE_IN_PARAMS)
-	;rcca		; Would that be correct?
-	;rcca		; Same
     rrca
-    rrca		; a >> 2      ???
-    and  3Ch	; 00111100    ???
-    jr  z, $$checkFadeout	; skip if (FADE_IN_PARAMS >> 2) == 0
-    cp  (hl)	; compare FADE_IN_TIMER to (FADE_IN_PARAMS >> 2)
+    rrca
+    and  3Ch
+    jr  z, $$checkFadeout
+    cp  (hl)
     jr  nz, $$checkFadeout
     xor  a
-    ld  (hl), a	; clear FADE_IN_TIMER
+    ld  (hl), a
 	
-	; Only if FADE_IN_TIMER == (FADE_IN_PARAMS >> 2)
     ld  hl, OUTPUT_LEVEL
     ld  a, (hl)
     cp  0Fh
@@ -49,7 +46,7 @@ $$applyDacEnable:
     jr  z, $$updateLevels
     inc  (hl)
 $$updateLevels:    
-    ;call  UpdateYmInstrumentLevels	; Temporarily removed while I investigate wrong FM instrument on music resume
+    call  UpdateYmInstrumentLevels
 
 $$checkFadeout:  
     ld  a, (CURRENTLY_FADING_OUT)

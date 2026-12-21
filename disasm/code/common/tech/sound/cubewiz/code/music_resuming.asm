@@ -123,12 +123,6 @@ ResumeMusic:
 	; Restore panning
 	call  UpdateMusicStereo
 
-	; (Temporary because fade-in will call this)
-	ld  hl, OUTPUT_LEVEL
-    ld  a, 0Fh
-    ld  (hl), a
-	call  UpdateYmInstrumentLevels
-	
     pop  hl
     pop  de
     ret

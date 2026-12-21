@@ -44,20 +44,22 @@ $$checkNextBank:
 LoadMusic:
     ; check music resuming conditions
     ld  iy, PREVIOUS_MUSIC
+	cp  0
+	jr  z, $$noResuming	
     cp  (iy)
-    jp  nz, $$noResuming
+    jr  nz, $$noResuming
     push  af
     ld  a, (SAVED_MUSIC_CHANNEL_YM1+CHANNEL_FREE)    
     cp  1
-    jp  nz, $$checkResuming
+    jr  nz, $$checkResuming
     pop  af
-    jp  $$noResuming
+    jr  $$noResuming
 $$checkResuming:
     ld  a, (RESUMING_DEACTIVATED)    
     cp  0FFh
-    jp  nz, $$resume
+    jr  nz, $$resume
     pop  af
-    jp  $$noResuming
+    jr  $$noResuming
 $$resume:    
     ld  a, (CURRENT_MUSIC)
     ld  (PREVIOUS_MUSIC), a  
