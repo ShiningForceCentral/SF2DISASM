@@ -61,6 +61,7 @@ $$parseByte:
     ld  (NEW_COMMAND), a
 
 $$parsingEnd:
+	call LoadYmInstrumentBank
     ld  a, 1
     ld  (ix+CHANNEL_FREE),  a
     ld  a, (PROCESSING_SFX) 
@@ -73,7 +74,6 @@ $$parsingEnd:
     ld  b, a
     ld  c, (ix+STEREO_PANNING)
     call  ApplyYm1Input
-	call LoadYmInstrumentBank
     ld  a, (ix+CHANNEL_FREE)
     or  a
     jr  nz, $$muteChannel
@@ -408,11 +408,14 @@ $$parseByte:
     ld  h, a
     or  l
     jr  nz, $$applyJumpCommand ; $FF xx xx : jump
+	
+	call LoadYmInstrumentBank
     ld  a, 1
     ld  (ix+CHANNEL_FREE),  a
     ld  a, (PROCESSING_SFX) 
     or  a
     jr  z, $$muteChannel 
+	call  UpdateDacToggle ; in case a SFX that outputs to FM6 just ended
     ld  bc, -(CHANNEL_DATA_SIZE*10) ; go back to music channel data
     add  ix, bc
     ld  a, YMREG_PANNING
@@ -420,7 +423,6 @@ $$parseByte:
     ld  b, a
     ld  c, (ix+STEREO_PANNING)
     call  ApplyYm2Input
-	call LoadYmInstrumentBank
     ld  a, (ix+CHANNEL_FREE)
     or  a
     jr  nz, $$muteChannel

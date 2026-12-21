@@ -119,7 +119,8 @@ ResumeMusic:
     ld  (DAC_REMAINING_LENGTH+1), a
     ld  (DAC_LAST_OFFSET), a
     ld  (DAC_LAST_OFFSET+1), a
-    
+	call  UpdateDacToggle
+
 	; Restore panning
 	call  UpdateMusicStereo
 

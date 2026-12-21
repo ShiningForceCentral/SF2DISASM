@@ -149,7 +149,7 @@ $$skipMusicChannelInit:
     ld  de, CHANNEL_DATA_SIZE
     add  ix, de
     djnz  $$initMusicChannelsLoop
-
+	call  UpdateDacToggle
 	; Make sure all music channels initial state is to output to both sides
     ld  a, 0C0h
     ld  (MUSIC_CHANNEL_YM1+STEREO_PANNING), a
@@ -234,5 +234,6 @@ $$skipSfxType2ChannelInit:
 ReturnToMainLoop:        
     pop  de
     pop  hl
+	call  UpdateDacToggle
     ld  a, (PCM_BANK)
     jp  LoadBank

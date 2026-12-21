@@ -1,21 +1,17 @@
 
-
-
-UpdateSound:
-
-    ; toggle DAC on YM6
+UpdateDacToggle:
+    ; enable DAC on YM6 if YM6 is being used by a SFX or if music is not in YM6 FM mode
     ld  bc, (YMREG_DAC_ENABLE<<8)+80h
     ld  a, (MUSIC_YM6_FM_MODE)
     or  a
-    jr  z, $$applyDacEnable
+    jp  z, ApplyYm1Input
     ld  a, (SFX_CHANNEL_YM6+CHANNEL_FREE)
     or  a
-    jr  z, $$applyDacEnable
-    ld  bc, (YMREG_DAC_ENABLE<<8)+00h
-
-$$applyDacEnable:
-    call  ApplyYm1Input
+    jp  z, ApplyYm1Input
+    ld  bc, (YMREG_DAC_ENABLE<<8)+00h	; FM mode
+    jp  ApplyYm1Input
     
+UpdateSound:
     ld  hl, FADE_IN_TIMER
     inc  (hl)
     ld  a, (FADE_IN_PARAMS)
