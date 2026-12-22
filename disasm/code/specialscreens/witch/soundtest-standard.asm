@@ -22,7 +22,7 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
                 
 @Right:         btst    #INPUT_BIT_RIGHT,((PLAYER_1_INPUT-$1000000)).w
                 beq.s   @Left
-                cmpi.w  #96,d7      ; check we're not trying to go beyond final track
+                cmpi.w  #91,d7      ; check we're not trying to go beyond final track
                 bge.s   @First      ; if we are, go to first track (circular navigation)
                 addq.w  #1,d7
                 bra.s   @UpdateTrack
@@ -37,7 +37,7 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
 @First:         move.b  #0,d7       ; go to first track
                 bra.s   @UpdateTrack
 
-@Last:          move.b  #96,d7      ; go to last track
+@Last:          move.b  #91,d7      ; go to last track
                 bra.s   @UpdateTrack
 
 @A:             btst    #INPUT_BIT_A,((PLAYER_1_INPUT-$1000000)).w
@@ -70,18 +70,12 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
 
 table_Soundtracks:
                 dc.b MUSIC_MAIN_THEME
-                dc.b MUSIC_TOWN
-                dc.b MUSIC_CUSTOM_CHOOSE_A_PATH
-                dc.b MUSIC_CASTLE
-                dc.b MUSIC_CUSTOM_AIRSHIP
-                dc.b MUSIC_CUSTOM_LEMON
-                dc.b MUSIC_CUSTOM_VAPOR_TRAIL
-                dc.b MUSIC_ENDING
                 dc.b MUSIC_ATTACK
                 dc.b MUSIC_PROMOTED_ATTACK
                 dc.b MUSIC_ENEMY_ATTACK
                 dc.b MUSIC_BOSS_ATTACK
                 dc.b MUSIC_ZEON_ATTACK
+                dc.b MUSIC_TOWN
                 dc.b MUSIC_INTRO
                 dc.b MUSIC_WITCH
                 dc.b MUSIC_SUSPEND
@@ -107,8 +101,10 @@ table_Soundtracks:
                 dc.b MUSIC_SHRINE
                 dc.b MUSIC_FINAL_BATTLE
                 dc.b MUSIC_MITHRIL_DIGGERS
+                dc.b MUSIC_CASTLE
                 dc.b MUSIC_HEADQUARTERS
                 dc.b MUSIC_MITULA_SHRINE
+                dc.b MUSIC_ENDING
                 dc.b SFX_MENU_SWITCH
                 dc.b SFX_MENU_SELECTION
                 dc.b SFX_VALIDATION
@@ -165,21 +161,20 @@ table_Soundtracks:
                 dc.b SFX_INTRO_LIGHTNING
                 dc.b SFX_BOLT_SPELL
                 dc.b SFX_TINKLING
-                dc.b SFX_CUSTOM_THUNDERBREATH2
 
 
 ; ---------------------------------------------------------------------------
 
 table_SoundtrackTitles:
                 defineName ""
-                defineName "Recruitment"
+                defineName "Legend of Light"
                 defineName "The Young Men of Granseal"
                 defineName "Fight, with the Ancient Light"
                 defineName ""
                 defineName "Dark Force"
                 defineName "Footsteps of Ruin"
                 defineName "Roar of the King of Devils"
-                defineName "Town Theme Deluxe"
+                defineName "A Peaceful Moment"
                 defineName "Lurking in the Darkness"
                 defineName "Witch in the Forest of Illusion"
                 defineName "Midnight in the Forest of Illusion"
@@ -209,33 +204,33 @@ table_SoundtrackTitles:
                 defineName "A Message from Ancient Times"
                 defineName "The King of Devils has Appeared"
                 defineName "Dwarf Dwarf Dwarf"
-                defineName "Guardia(na) Castle"
+                defineName "The Bloodline of Ground Seal"
                 defineName "The Caravan Proceeds"
                 defineName "Ancient Wings"
-                defineName "Choose a Path"
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName "Airship"
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName "Lemon"
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName ""
-                defineName "Vapor Trail"
                 defineName "Chosen Heroes"
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
+                defineName ""
                 defineName "SFX: MENU_SWITCH"
                 defineName "SFX: MENU_SELECTION"
                 defineName "SFX: VALIDATION"
@@ -292,6 +287,3 @@ table_SoundtrackTitles:
                 defineName "SFX: INTRO_LIGHTNING"
                 defineName "SFX: BOLT_SPELL"
                 defineName "SFX: TINKLING"
-                defineName ""
-                defineName ""
-                defineName "SFX: Thunderbreath2"
