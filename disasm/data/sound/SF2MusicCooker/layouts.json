@@ -147,8 +147,13 @@
     "pcmSlots": 17, // Number of vanilla PCM samples
     "pcmNameFormat": "PCM_BANK_{0}_INDEX", // ASM bank name pattern in pcm_samples.asm file
 
+    "z80clock": 3579545, // Used to compute the optimal wait period for PCM samples
+
     "ymFrequenciesSlotsPatch": "EXPANDED_YM_FREQUENCIES", // (Optional) Name of the patch that, if present, will override the number of YM frequencies slots
     "ymFrequenciesSlots": 84, // (Optional) Number of vanilla YM frequencies slots, if omitted it will be deduced from ym_frequencies.asm file
+
+    "psgFrequenciesSlotsPatch": "EXPANDED_PSG_FREQUENCIES", // (Optional) Name of the patch that, if present, will override the number of PSG frequencies slots
+    "psgFrequenciesSlots": 64, // (Optional) Number of vanilla PSG frequencies slots, if omitted it will be deduced from psg_frequencies.asm file
 
     "ymMaxInstrumentsPatch": "EXPANDED_YM_INSTRUMENTS", // (Optional) If this patch is enabled, then we will build a double-size 'yminst.bin' that can hold 256 YM instruments
 

@@ -47,12 +47,14 @@ SoundTest:      txt     464                         ; "Oh! I have a good idea.{N
                 sndCom  SOUND_COMMAND_FADE_OUT
                 bra.s   @Start
                 
-@C:             btst    #INPUT_BIT_C,((PLAYER_1_INPUT-$1000000)).w
+@C:             btst    #INPUT_BIT_START,((PLAYER_1_INPUT-$1000000)).w
+                bne.s   @PlayTrack2
+                btst    #INPUT_BIT_C,((PLAYER_1_INPUT-$1000000)).w
                 beq.s   @B
-                
-                ; Play track if pressed C
+				
+                ; Play track if pressed C or play track without stopping first if pressed START
 @PlayTrack:     sndCom  MUSIC_STOP
-                move.b  d1,d0
+@PlayTrack2:    move.b  d1,d0
                 sndCom  SOUND_COMMAND_GET_D0_PARAMETER
                 
                 ; Exit sound test if pressed B
