@@ -1,33 +1,16 @@
 
 
+; This routine requires:
+; - ix to be loaded to the proper RAM location (MUSIC_CHANNEL_PSGx or SFX_CHANNEL_PSGx)
+; - iy to point to CURRENT_CHANNEL and hold the index of the current PSG register (0, 1, 2)
 
 ParsePsgToneData:
     ld  a, (iy+0)  ; channel index
-    ld  ix, MUSIC_CHANNEL_PSG1
-    ld  h, 0
-    ld  l, a
-    add  hl, hl
-    add  hl, hl
-    add  hl, hl
-    add  hl, hl
-    push  bc
-    ld  b, h
-    ld  c, l 
-    add  hl, hl
-    add  hl, bc    ; hl = 30h * a
-    pop  bc
-    ex  de, hl
-    add  ix, de    ; channel data base address
     rrca
     rrca
     rrca
     and  60h
     ld  (CURRENT_PSG_CHANNEL), a
-    ld  a, (PROCESSING_SFX) 
-    or  a
-    jr  z, $$checkChannelFree
-    ld  de, CHANNEL_DATA_SIZE*10 ; point to SFX channel data instead
-    add  ix, de      
 
 $$checkChannelFree:
     ld  a, (ix+CHANNEL_FREE)

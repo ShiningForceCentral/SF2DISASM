@@ -1,12 +1,5 @@
-
-; TODO factorize with YM1 routine ?
-
-LoadYm2Instrument:  
-    push  af
-    ld  a, FM_INSTRUMENTS_BANK_INDEX
-    call  LoadBank
-    pop  af
-    ld  (ix+LEVEL),  a
+LoadYmInstrument:
+    ld  (ix+LEVEL), a
     ld  a, (PROCESSING_SFX) 
     or  a
     jr  z, $$computeLevel
@@ -54,14 +47,14 @@ $$getInstrumentOffset:
     ld  a, (iy+0)  ; current channel
 
     add  a, YMREG_MUL_DT
-    ld  b, 4
+    ld  b, 4 
 $$detuneMultipleLoop:
     push  bc
     ld  b, a
     ld  c, (hl)
     push  af
-    call  ApplyYm2ConditionalInput
-    pop  af  
+    call  ApplyYmInput
+    pop  af
     inc  hl
     add  a, 4
     pop  bc
@@ -102,7 +95,7 @@ $$skipCapping:
 $$nonSlotOperator:
     ld  c, (hl)    ; get instrument's operator level
 $$applyNote:
-    call  ApplyYm2ConditionalInput
+    call  ApplyYmInput
     pop  af
     inc  hl
     add  a, 4
@@ -115,7 +108,7 @@ $$mainValueCopyLoop:
     ld  b, a    ; YM Register :  Rate scalling /  Attack rate, First decay rate /  Amplitude modulation ...
     ld  c, (hl)    ; ... Secondary  decay rate, Secondary amplitude  / Release rate,  SSG-EG
     push  af
-    call  ApplyYm2ConditionalInput
+    call  ApplyYmInput
     pop  af
     inc  hl
     add  a, 4
@@ -125,9 +118,24 @@ $$mainValueCopyLoop:
     add  a, 10h
     ld  b, a    ; YM Register : Feedback / Algorithm
     ld  c, (hl)
-    call  ApplyYm2ConditionalInput
+    call  ApplyYmInput
 
     pop  de
+    ret
+
+LoadYmInstrumentBank:
+    ld  a, FM_INSTRUMENTS_BANK_INDEX
+    jp  LoadBank
+
+LoadYmInstrumentStandalone:
+	push af
+	call LoadYmInstrumentBank
+	pop af
+	
+LoadYmInstrumentAndRestoreBank:
+	call LoadYmInstrument
+	
+RestoreBank:
     ld  a, (PROCESSING_SFX)
     or  a
     jr  nz, $$loadSfxBank    
@@ -136,5 +144,4 @@ $$mainValueCopyLoop:
 $$loadSfxBank:
     ld  a, SFX_BANK_INDEX
 $$loadBank:    
-    call  LoadBank
-    ret
+    jp  LoadBank

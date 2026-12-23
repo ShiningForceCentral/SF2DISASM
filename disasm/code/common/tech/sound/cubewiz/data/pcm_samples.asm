@@ -1,6 +1,8 @@
 
 ; Playback period (higher=slower), bank index, length, offset
 
+; PCM_SAMPLE_ENTRIES_OPTIMIZED [indicates the format has been changed to 6 bytes instead of 8 per sample entry]
+
 PCM_SAMPLE_ENTRIES:
     dw  1, PCM_BANK_0_INDEX, 011EFh, 08000h
     dw  1, PCM_BANK_0_INDEX, 011EFh, 091EFh

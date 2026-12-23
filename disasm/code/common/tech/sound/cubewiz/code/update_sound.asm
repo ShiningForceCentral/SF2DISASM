@@ -1,25 +1,17 @@
 
-
-
-UpdateSound:
-    push  bc
-    push  de
-    push  hl
-    
-    ; toggle DAC on YM6
-    
+UpdateDacToggle:
+    ; enable DAC on YM6 if YM6 is being used by a SFX or if music is not in YM6 FM mode
     ld  bc, (YMREG_DAC_ENABLE<<8)+80h
     ld  a, (MUSIC_YM6_FM_MODE)
     or  a
-    jr  z, $$applyDacEnable
+    jp  z, ApplyYm1Input
     ld  a, (SFX_CHANNEL_YM6+CHANNEL_FREE)
     or  a
-    jr  z, $$applyDacEnable
-    ld  bc, (YMREG_DAC_ENABLE<<8)+00h
-
-$$applyDacEnable:
-    call  ApplyYm1Input
+    jp  z, ApplyYm1Input
+    ld  bc, (YMREG_DAC_ENABLE<<8)+00h	; FM mode
+    jp  ApplyYm1Input
     
+UpdateSound:
     ld  hl, FADE_IN_TIMER
     inc  (hl)
     ld  a, (FADE_IN_PARAMS)
@@ -31,6 +23,7 @@ $$applyDacEnable:
     jr  nz, $$checkFadeout
     xor  a
     ld  (hl), a
+	
     ld  hl, OUTPUT_LEVEL
     ld  a, (hl)
     cp  0Fh
@@ -66,7 +59,7 @@ $$checkFadeout:
     cp  0Ch
     jr  nz, $$doUpdate
     call  StopMusic
-    jp  $$return
+	ret
 
 $$decrementFadeoutTimer:
     dec  a
@@ -79,43 +72,44 @@ $$doUpdate:
           
     call  LoadYmTimerB
     ld  iy, CURRENT_CHANNEL
+	
     xor  a
     ld  (PROCESSING_SFX), a
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
+	ld  ix, MUSIC_CHANNEL_YM1
     call  ParseYm1ChannelData
-    call  SendDacByte
     inc  (iy+0)
+	ld  ix, MUSIC_CHANNEL_YM2
     call  ParseYm1ChannelData
-    call  SendDacByte
     inc  (iy+0)
+	ld  ix, MUSIC_CHANNEL_YM3
     call  ParseYm1ChannelData
-    call  SendDacByte
-    ld  a, 1
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
+    ld  ix, MUSIC_CHANNEL_YM4
     call  ParseYm2ChannelData
-    call  SendDacByte
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_YM5
     call  ParseYm2ChannelData
-    call  SendDacByte
     inc  (iy+0)
-    call  ParseYm6DacChannelData
-    call  SendDacByte
+    ld  ix, MUSIC_CHANNEL_YM6
+    call  ParseMusicDacChannelData
     xor  a
     ld  (iy+0),  a
+    ld  ix, MUSIC_CHANNEL_PSG1
     call  ParsePsgToneData
-    call  SendDacByte
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_PSG2
     call  ParsePsgToneData
-    call  SendDacByte
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_PSG3
     call  ParsePsgToneData
-    call  SendDacByte
     inc  (iy+0)
+    ld  ix, MUSIC_CHANNEL_NOISE
     call  ParsePsgNoiseData
-    call  SendDacByte
     
     ; SFX Update
     ld  a, SFX_BANK_INDEX
@@ -125,37 +119,40 @@ $$doUpdate:
     xor  a
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
+	ld  ix, SFX_CHANNEL_YM1
     call  ParseYm1ChannelData
     inc  (iy+0)
+	ld  ix, SFX_CHANNEL_YM2
     call  ParseYm1ChannelData
     inc  (iy+0)
+	ld  ix, SFX_CHANNEL_YM3
     call  ParseYm1ChannelData
-    ld  a, 1
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     xor  a
     ld  (iy+0),  a
+	ld  ix, SFX_CHANNEL_YM4
     call  ParseYm2ChannelData
     inc  (iy+0)
+	ld  ix, SFX_CHANNEL_YM5
     call  ParseYm2ChannelData
     inc  (iy+0)
-    call  ParseYm6DacChannelData
+	ld  ix, SFX_CHANNEL_YM6
+    call  ParseSfxDacChannelData
     xor  a
     ld  (iy+0),  a
+    ld  ix, SFX_CHANNEL_PSG1
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, SFX_CHANNEL_PSG2
     call  ParsePsgToneData    
     inc  (iy+0)
+    ld  ix, SFX_CHANNEL_PSG3
     call  ParsePsgToneData
     inc  (iy+0)
+    ld  ix, SFX_CHANNEL_NOISE
     call  ParsePsgNoiseData    
-    ld  a, 0
+    xor  a
     ld  (PROCESSING_SFX), a
-
-$$return:
-    ld  a, (PCM_BANK)
-    call  LoadBank
-    pop  hl
-    pop  de
-    pop  bc
     ret
 

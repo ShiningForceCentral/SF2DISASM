@@ -1,28 +1,11 @@
 
 
+; This routine requires:
+; - ix to be loaded to the proper RAM location (MUSIC_CHANNEL_YMx or SFX_CHANNEL_YMx)
+; - iy to point to CURRENT_CHANNEL and hold the index of the current YM register (0, 1, 2) for either YM1 (channel 1/2/3) or YM2 (channel 4/5/6)
 
 ParseYm1ChannelData:
     ld  a, (iy+0)  ; channel id
-    ld  ix, MUSIC_CHANNEL_YM1
-    push  af
-    add  a, a
-    add  a, a
-    add  a, a
-    add  a, a
-    ld  d, a
-    add  a, a
-    add  a, d    ; a = 30h * a
-    ld  d, 0
-    ld  e, a
-    add  ix, de    ; channel data base address
-    ld  a, (PROCESSING_SFX) 
-    or  a
-    jr  z, $$loadFrequencyRegisterAddresses
-    ld  de, CHANNEL_DATA_SIZE*10 ; point to SFX channel data instead
-    add  ix, de
-
-$$loadFrequencyRegisterAddresses:        
-    pop  af
     ld  c, 0A0h
     add  a, c    ; first input address of frequency register
     ld  (LoadYm1FrequencyRegister1+1), a
@@ -78,6 +61,7 @@ $$parseByte:
     ld  (NEW_COMMAND), a
 
 $$parsingEnd:
+	call LoadYmInstrumentBank
     ld  a, 1
     ld  (ix+CHANNEL_FREE),  a
     ld  a, (PROCESSING_SFX) 
@@ -94,11 +78,11 @@ $$parsingEnd:
     or  a
     jr  nz, $$muteChannel
     ld  a, (ix+LEVEL)
-    jp  LoadYm1Instrument  
+    jp  LoadYmInstrumentAndRestoreBank  
     
 $$muteChannel:    
     xor  a
-    jp  LoadYm1Instrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 $$applyJumpCommand:
     ex  de, hl
@@ -109,7 +93,7 @@ $$checkNewInstrument:
     jr  nz, $$checkNewLevel
     inc  de
     ld  a, (de)
-    call  SetYm1ChannelInstrument
+	ld  (ix+YM_INSTRUMENT_ID), a 	; inlined from SetYm1ChannelInstrument
     inc  de
     jp  $$parseByte
 
@@ -119,7 +103,7 @@ $$checkNewLevel:
     inc  de
     ld  a, (de)
     and  0Fh    
-    call  LoadYm1Instrument
+	call LoadYmInstrumentStandalone
     inc  de
     jp  $$parseByte
 
@@ -138,7 +122,7 @@ $$checkVibrato:
 $$checkPanning:
     cp  0FAh
     jr  nz, $$checkNoteShift
-    call  SetYm1StereoPanning
+    call  SetYmStereoPanning
     jp  $$parseByte
 
 $$checkNoteShift:
@@ -367,32 +351,13 @@ LoadYm1FrequencyRegister1:
     ld  a, (FADE_OUT_TIMER)
     or  a
     ret  nz
+	call LoadYmInstrumentBank
     ld  a, (ix+LEVEL)
-    jp  LoadYm1Instrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 
 ParseYm2ChannelData:
     ld  a, (iy+0)  ; channel id
-    ld  ix, MUSIC_CHANNEL_YM4
-    push  af
-    add  a, a
-    add  a, a
-    add  a, a
-    add  a, a
-    ld  d, a
-    add  a, a
-    add  a, d    ; a = 30h * a
-    ld  d, 0
-    ld  e, a
-    add  ix, de    ; channel data base address
-    ld  a, (PROCESSING_SFX) 
-    or  a
-    jr  z, $$loadFrequencyRegisterAddresses
-    ld  de, CHANNEL_DATA_SIZE*10 ; point to SFX channel data instead
-    add  ix, de
-
-$$loadFrequencyRegisterAddresses:
-    pop  af
     ld  c, 0A0h
     add  a, c    ; first input address of frequency register
     ld  (LoadYm2FrequencyRegister1+1), a
@@ -443,11 +408,14 @@ $$parseByte:
     ld  h, a
     or  l
     jr  nz, $$applyJumpCommand ; $FF xx xx : jump
+	
+	call LoadYmInstrumentBank
     ld  a, 1
     ld  (ix+CHANNEL_FREE),  a
     ld  a, (PROCESSING_SFX) 
     or  a
     jr  z, $$muteChannel 
+	call  UpdateDacToggle ; in case a SFX that outputs to FM6 just ended
     ld  bc, -(CHANNEL_DATA_SIZE*10) ; go back to music channel data
     add  ix, bc
     ld  a, YMREG_PANNING
@@ -459,11 +427,11 @@ $$parseByte:
     or  a
     jr  nz, $$muteChannel
     ld  a, (ix+LEVEL)
-    jp  LoadYm2Instrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 $$muteChannel:
     xor  a
-    jp  LoadYm2Instrument
+    jp  LoadYmInstrumentAndRestoreBank
 
 $$applyJumpCommand:
     ex  de, hl
@@ -474,7 +442,7 @@ $$checkNewInstrument:
     jr  nz, $$checkNewLevel
     inc  de
     ld  a, (de)
-    call  SetYm2ChannelInstrument
+    ld  (ix+YM_INSTRUMENT_ID), a 	; inlined from SetYm2ChannelInstrument
     inc  de
     jp  $$parseByte
 
@@ -484,7 +452,7 @@ $$checkNewLevel:
     inc  de
     ld  a, (de)
     and  0Fh
-    call  LoadYm2Instrument
+	call LoadYmInstrumentStandalone
     inc  de
     jp  $$parseByte
 
@@ -503,7 +471,7 @@ $$checkVibrato:
 $$checkPanning:
     cp  0FAh
     jr  nz, $$checkNoteShift
-    call  SetYm2StereoPanning
+    call  SetYmStereoPanning
     jp  $$parseByte
 
 $$checkNoteShift:
@@ -736,5 +704,6 @@ LoadYm2FrequencyRegister1:
     ld  a, (FADE_OUT_TIMER)
     or  a
     ret  nz
+	call LoadYmInstrumentBank
     ld  a, (ix+LEVEL)
-    jp  LoadYm2Instrument
+    jp  LoadYmInstrumentAndRestoreBank

@@ -20,10 +20,10 @@ $$ym1VolumeDownLoop:
     dec  d
     jr  nz, $$ym1VolumeDownLoop
 
-    ld  a, 1
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     ld  bc, (YMREG_TOTAL_LEVEL<<8)+7Fh  ; set Total Level to smallest amplitude
-    ld  d, 4
+    ld  d, a
 $$ym2VolumeDownLoop:
     call  ApplyYm2Input
     inc  b
@@ -73,35 +73,36 @@ ApplyOutputLevel:
 UpdateYmInstrumentLevels:
     ; new workflow yet to implement :
     ; for each of the 10 channels, update SFX channel instrument in priority over music instrument
-    ; 
+
+	call LoadYmInstrumentBank
     ld  iy, CURRENT_CHANNEL
     xor  a
     ld  (CALL_YM_PART2), a
     ld  (iy+0),  a
     ld  ix, MUSIC_CHANNEL_YM1
     ld  a, (ix+LEVEL)
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM2
     ld  a, (ix+LEVEL)
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM3
     ld  a, (ix+LEVEL)
-    call  LoadYm1Instrument
+    call  LoadYmInstrument
     xor  a
     ld  (iy+0),  a
-    ld  a, 1
+    ld  a, 4
     ld  (CALL_YM_PART2), a
     ld  ix, MUSIC_CHANNEL_YM4
     ld  a, (ix+LEVEL)
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
     inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM5
     ld  a, (ix+LEVEL)
-    call  LoadYm2Instrument
+    call  LoadYmInstrument
+    inc  (iy+0)
     ld  ix, MUSIC_CHANNEL_YM6
     ld  a, (ix+LEVEL)
-    call  LoadYm2Instrument
-    xor  a
-    ret
+    call  LoadYmInstrument
+	jp  RestoreBank

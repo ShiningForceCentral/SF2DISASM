@@ -1,16 +1,12 @@
 
 
+; This routine requires:
+; - ix to be loaded to the proper RAM location (MUSIC_CHANNEL_NOISE or SFX_CHANNEL_NOISE)
+; - iy: unknown, to be safe set it to CURRENT_CHANNEL with value 3
 
 ParsePsgNoiseData:
-    ld  a, (iy+0)
-    ld  ix, MUSIC_CHANNEL_NOISE
     ld  a, 60h
     ld  (CURRENT_PSG_CHANNEL), a
-    ld  a, (PROCESSING_SFX) 
-    or  a
-    jr  z, $$checkChannelFree
-    ld  de, CHANNEL_DATA_SIZE*10 ; point to SFX channel data instead
-    add  ix, de      
 
 $$checkChannelFree:
     ld  a, (ix+CHANNEL_FREE)

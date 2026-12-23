@@ -1,20 +1,16 @@
 
 
+; This routine requires:
+; - ix to be loaded to the proper RAM location (MUSIC_CHANNEL_YM6 or SFX_CHANNEL_YM6)
+; - iy to point to CURRENT_CHANNEL and hold the index 2
 
-ParseYm6DacChannelData:
-    ld  ix, MUSIC_CHANNEL_YM6
-    ld  a, (PROCESSING_SFX) 
-    or  a
-    jr  z, $$checkFmMode
-    ld  de, CHANNEL_DATA_SIZE*10 ; point to SFX channel data instead
-    add  ix, de
-    jr  $$checkChannelFree
-
-$$checkFmMode:
+ParseMusicDacChannelData:
+	; The only difference with SFX DAC routine is that we check if we are using YM6 in FM mode
     ld  a, (MUSIC_YM6_FM_MODE)
     or  a  
     jp  nz, ParseYm2ChannelData
 
+ParseSfxDacChannelData:
 $$checkChannelFree:
     ld  a, (ix+CHANNEL_FREE)
     or  a
@@ -69,8 +65,9 @@ $$parseByte:
     ld  a, (ix+CHANNEL_FREE)
     or  a
     jr  nz, $$return  ; return if channel has  nothing  to do
+	call LoadYmInstrumentBank
     ld  a, (ix+LEVEL)
-    jp  LoadYm2Instrument ; else, load  note and return
+    jp LoadYmInstrumentAndRestoreBank ; else, load  note and return
 
 $$return:
     ret
@@ -89,7 +86,7 @@ $$checkKeyRelease:
 $$checkPanning:
     cp  0FAh
     jr  nz, $$checkLoopCommand
-    call  SetYm2StereoPanning
+    call  SetYmStereoPanning
     jp  $$parseByte
 
 $$checkLoopCommand: 
@@ -132,7 +129,4 @@ $$resetTimeCounter:
 
 $$continueNote:
     dec  (ix+TIME_COUNTER)
-    ld  a, (FADE_OUT_TIMER)
-    or  a
-    ret  nz ; TODO remove this timer check ?
     ret

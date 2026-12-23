@@ -7,7 +7,7 @@ DeactivateResuming:
     ret
 
 ActivateResuming:        
-    ld  a, 0
+    xor  a
     ld  (RESUMING_DEACTIVATED), a
     ret
 
@@ -24,6 +24,43 @@ SaveMusic:
     pop  hl
     pop  de
     ret
+
+UpdateMusicStereo:
+	; YM 1 (1st register)
+    ld  b, YMREG_PANNING
+    ld  a, (MUSIC_CHANNEL_YM1+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 2
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM2+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 3
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM3+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm1ConditionalInput
+
+	; YM 4 (2nd register)
+    ld  b, YMREG_PANNING
+    ld  a, (MUSIC_CHANNEL_YM4+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+
+	; YM 5
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM5+STEREO_PANNING)
+    ld  c, a
+    call  ApplyYm2ConditionalInput
+
+	; YM 6
+	inc b
+    ld  a, (MUSIC_CHANNEL_YM6+STEREO_PANNING)
+    ld  c, a
+    jp  ApplyYm2ConditionalInput
 
 ResumeMusic:    
     push  de   
@@ -82,7 +119,11 @@ ResumeMusic:
     ld  (DAC_REMAINING_LENGTH+1), a
     ld  (DAC_LAST_OFFSET), a
     ld  (DAC_LAST_OFFSET+1), a
-        
+	call  UpdateDacToggle
+
+	; Restore panning
+	call  UpdateMusicStereo
+
     pop  hl
     pop  de
     ret
@@ -92,10 +133,8 @@ CopyMusicData:
     ld  b, 0Ah     ; 10 channels
 $$loop:      
     push  bc
-    ld  bc, 020h   ; copy $20 bytes of data
-    ldir           ; copy BC bytes from source HL to target DE
-    ld  bc, 010h   ; skip $10 bytes (currently contain channel label)
-    add  hl, bc
+    ld  bc, CHANNEL_DATA_SIZE   ; copy CHANNEL_DATA_SIZE ($20) bytes of data
+    ldir                        ; copy BC bytes from source HL to target DE
     ex  de, hl
     add  hl, bc
     ex  hl, de

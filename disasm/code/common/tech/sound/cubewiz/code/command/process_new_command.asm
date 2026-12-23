@@ -44,20 +44,22 @@ $$checkNextBank:
 LoadMusic:
     ; check music resuming conditions
     ld  iy, PREVIOUS_MUSIC
+	cp  0
+	jr  z, $$noResuming	
     cp  (iy)
-    jp  nz, $$noResuming
+    jr  nz, $$noResuming
     push  af
     ld  a, (SAVED_MUSIC_CHANNEL_YM1+CHANNEL_FREE)    
     cp  1
-    jp  nz, $$checkResuming
+    jr  nz, $$checkResuming
     pop  af
-    jp  $$noResuming
+    jr  $$noResuming
 $$checkResuming:
     ld  a, (RESUMING_DEACTIVATED)    
     cp  0FFh
-    jp  nz, $$resume
+    jr  nz, $$resume
     pop  af
-    jp  $$noResuming
+    jr  $$noResuming
 $$resume:    
     ld  a, (CURRENT_MUSIC)
     ld  (PREVIOUS_MUSIC), a  
@@ -136,8 +138,6 @@ $$initMusicChannelsLoop:
     ld  (ix+NOTE_SHIFT), a
     ld  (ix+FREQUENCY_SHIFT), a
     ld  (ix+SLIDE_SPEED), a
-    ld  a, 1
-    ld  (ix+STEREO_PANNING), a
     ld  d, (ix+DATA_CURSOR+1)
     ld  e, (ix+DATA_CURSOR)
     ld  a, (de)
@@ -149,27 +149,16 @@ $$skipMusicChannelInit:
     ld  de, CHANNEL_DATA_SIZE
     add  ix, de
     djnz  $$initMusicChannelsLoop
-    ld  b, 2    ; loop two times
-$$activateStereoOutputsLoop:
-    push  bc
-    ld  a, b
-    dec  a
-    ld  (CALL_YM_PART2), a ; set to $01 when managing YM4,5,6 channels, to call part 2 of YM
-    ld  bc, YMREG_PANNING<<8+0C0h  ; activate left and right sound outputs for each channel
-    call  ApplyYmInput
-    inc  b
-    call  ApplyYmInput
-    inc  b
-    call  ApplyYmInput
-    pop  bc
-    djnz  $$activateStereoOutputsLoop
+	call  UpdateDacToggle
+	; Make sure all music channels initial state is to output to both sides
     ld  a, 0C0h
     ld  (MUSIC_CHANNEL_YM1+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM2+STEREO_PANNING), a
-    ld  (MUSIC_CHANNEL_YM3+STEREO_PANNING), a    
+    ld  (MUSIC_CHANNEL_YM3+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM4+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM5+STEREO_PANNING), a
     ld  (MUSIC_CHANNEL_YM6+STEREO_PANNING), a
+	call  UpdateMusicStereo
     ld  a, 0FEh  ; DAC playback init command
     ld  (NEW_SAMPLE), a
     call  LoadYmTimerB
@@ -245,5 +234,6 @@ $$skipSfxType2ChannelInit:
 ReturnToMainLoop:        
     pop  de
     pop  hl
+	call  UpdateDacToggle
     ld  a, (PCM_BANK)
     jp  LoadBank
