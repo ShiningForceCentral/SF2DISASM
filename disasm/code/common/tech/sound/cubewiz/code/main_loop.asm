@@ -14,6 +14,30 @@ DacPeriod:
     djnz  $     ; loop b times before new checks
 	; 7 + (period * 13 - 5) cycles
 
+	; Check for new command during DAC loop
+    ld  a, (NEW_COMMAND)
+    or  a
+	jp  z, DacTick
+	; 27 cycles (13 4 10) -> assuming NEW_COMMAND is zero most of the time
+    call  ProcessNewCommand
+
+SetupDac:
+    ; Check new DAC sample
+    ld  a, (NEW_SAMPLE)
+    or  a    
+    call  nz, LoadDacSample		; Condition not met most of the time (10 cycles instead of 17)
+	; 27 + ? cycles (13 4 10)
+	
+	; Load new PCM bank
+    ld  a, (PCM_BANK)
+    call  LoadBank
+	; 23 + ? cycles (13 10)
+	
+    ; We are now feeding the DAC
+    ld  a, YMREG_DAC_OUTPUT
+    ld  (YM1_REGISTER),  a
+	; 20 cycles (7 13)
+	
 DacTick:
     ; Check remaining sample length
     ld  a, d
@@ -31,9 +55,9 @@ DacTick:
     jp  MainLoop
 	; 10 cycles
 	
-	; ----------------------------------------------
-	; DAC minimal loop = 99 cycles (when period = 1)
-	; ----------------------------------------------
+	; -----------------------------------------------
+	; DAC minimal loop = 126 cycles (when period = 1)
+	; -----------------------------------------------
 	
 TimerOverflow:
 	; Save DAC registers to RAM
@@ -68,22 +92,6 @@ TimerOverflow:
     call  nz, ProcessNewCommand		; NOTE: must be called after DAC RAM has been loaded to registers
 	; 27 + ? cycles (13 4 10)
 
-    ; Check new DAC sample
-    ld  a, (NEW_SAMPLE)
-    or  a    
-    call  nz, LoadDacSample		; Condition not met most of the time (10 cycles instead of 17)
-	; 27 + ? cycles (13 4 10)
-	
-	; Switch back to the PCM bank
-    ld  a, (PCM_BANK)
-    call  LoadBank
-	; 23 + ? cycles (13 10)
-	
-    ; We are now feeding the DAC
-    ld  a, YMREG_DAC_OUTPUT
-    ld  (YM1_REGISTER),  a
-	; 20 cycles (7 13)
-	
 	; Skip the period wait
-	jp DacTick
+	jp SetupDac
 	; 10 cycles
