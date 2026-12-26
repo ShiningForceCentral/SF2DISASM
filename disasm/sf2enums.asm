@@ -4148,10 +4148,13 @@ SAVED_DATA_OFFSET_ENEMY_ITEM_DROPPED_FLAGS: rs.l savedByteSize
 SAVED_DATA_OFFSET_MITHRIL_WEAPONS_ON_ORDER: rs.w blacksmithMaxOrdersNumber*savedByteSize
 SAVED_DATA_SIZE:                            equ (__RS/4)*4 ; make into a multiple of 4
 
+	; It is important to inform the user of the saved data size, to see if there is room left and if moving to SRAM is necessary or not.
+    inform 0,"Saved data size = %d (the safe limit is 5040)",SAVED_DATA_SIZE
+		
     if (SAVED_DATA_SIZE>5040)
         if (RELOCATED_SAVED_DATA_TO_SRAM=0)
             inform 0,"Warning: Saved data is large enough that it risks being overwritten by the stack."
-            inform 1,"Patch RELOCATED_SAVED_DATA_TO_SRAM should be enabled."
+            inform 1,"RELOCATED_SAVED_DATA_TO_SRAM should be enabled through ALLOW_SAVED_DATA_IN_SRAM patch."
         endif
     endif
 
