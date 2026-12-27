@@ -13,6 +13,7 @@ SramCheckString:dc.b 'SF2DISASMisGROOVY'
 
 
 CheckSram:      movem.l d7-a1,-(sp)
+				enableSram	; better be safe
                 lea     SramCheckString(pc), a0
                 lea     (SRAM_STRING).l,a1
                 moveq   #SRAM_STRING_CHECK_COUNTER,d7
@@ -68,7 +69,9 @@ CheckSram:      movem.l d7-a1,-(sp)
                 lea     SramCheckString(pc), a0
                 lea     (SRAM_STRING).l,a1
                 moveq   #SRAM_STRING_WRITE_COUNTER,d7
-@Loop:          setSavedByteWithPostIncrement (a0)+, a1
+@Loop:           
+				move.b  (a0)+,(a1)	; Fixed bug where setSavedByteWithPostIncrement was used here, but this macro has
+                addq.w  #2,a1		; the wrong behavior when operating on SRAM with relocated to SRAM patch disabled
                 dbf     d7,@Loop
                 
                 clr.b   (SAVE_FLAGS).l
@@ -92,7 +95,9 @@ CalculateSaveSlotChecksum:
                 clr.w   d0
                 move.w  #SAVE_SLOT_BYTES_COUNTER,d7
                 
-@Loop:          addFromSavedByteWithPostIncrement a0, d0
+@Loop:
+                add.b   (a0),d0		; Fixed bug where addFromSavedByteWithPostIncrement was used here, but this macro has
+                addq.w  #2,a0		; the wrong behavior when operating on SRAM with relocated to SRAM patch disabled
                 dbf     d7,@Loop
                 
                 rts
