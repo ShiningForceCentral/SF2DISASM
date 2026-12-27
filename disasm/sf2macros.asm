@@ -641,7 +641,7 @@ getBattleTurnActor: macro
 					getSavedByte CURRENT_BATTLE_TURN+1, \1
 				else
 					getSavedByte CURRENT_BATTLE_TURN, \1
-				end
+				endif
                 loadSavedDataAddress BATTLE_TURN_ORDER, a0
                 move.b  (a0,\1.w),\1
             endif
