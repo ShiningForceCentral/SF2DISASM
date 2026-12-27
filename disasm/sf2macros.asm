@@ -618,7 +618,7 @@ repairItem: macro pointer
 ; Battle turn order
 ;
 appendBattleTurnEntry: macro
-            if (STANDARD_BUILD)
+            if (STANDARD_BUILD&RELOCATED_SAVED_DATA_TO_SRAM=1)
                 move.b  \1,(\3)
                 move.b  \2,2(\3)
                 addq.w  #TURN_ORDER_ENTRY_SIZE,\3
@@ -629,7 +629,7 @@ appendBattleTurnEntry: macro
         endm
     
 getBattleTurnActor: macro
-            if (STANDARD_BUILD)
+            if (STANDARD_BUILD&RELOCATED_SAVED_DATA_TO_SRAM=1)
                 loadSavedDataAddress BATTLE_TURN_ORDER, a0
                 getSavedWord a0, \1, CURRENT_BATTLE_TURN-BATTLE_TURN_ORDER
                 adda.w  \1,a0
