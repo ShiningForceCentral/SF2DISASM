@@ -1557,9 +1557,6 @@ caravanItemEntrySize = caravanItemEntrySize*2
         if (RELOCATED_SAVED_DATA_TO_SRAM=1)
 caravanItemEntrySize = caravanItemEntrySize*2
         endif
-		; FIXME: the original condition breaks the game if EXPANDED_SRAM=1 and RELOCATED_SAVED_DATA_TO_SRAM=0
-		;	We should investigate how the code uses this value... it might have a bug
-		;if (EXPANDED_SRAM=0)
 		if (RELOCATED_SAVED_DATA_TO_SRAM=0)
 caravanMaxItemsNumber = caravanMaxItemsNumber/2
         endif
@@ -4245,9 +4242,6 @@ longwordCaravanInitValue = ITEM_NOTHING|(ITEM_NOTHING<<8)|(ITEM_NOTHING<<16)|(IT
 longwordPromotedAtLevelsCounter = (COMBATANT_ALLIES_SPACE_END/4)-1
 longwordMithrilOrdersCounter = (BLACKSMITH_MAX_ORDERS_NUMBER/2)-1
 
-	; FIXME: the original condition breaks the game if EXPANDED_SRAM=1 and RELOCATED_SAVED_DATA_TO_SRAM=0
-	;	We should investigate how the code uses this value... it might have a bug
-	;if (STANDARD_BUILD&EXPANDED_SRAM=1)
     if (RELOCATED_SAVED_DATA_TO_SRAM=1)
 longwordCaravanCounter = (CARAVAN_MAX_ITEMS_NUMBER/2)-1
     endif
