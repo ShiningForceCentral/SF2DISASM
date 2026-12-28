@@ -305,7 +305,7 @@ byte_FFAF26: equ $FFAF26
 word_FFAF42: equ $FFAF42 ; related to map block copy
 SPRITE_SIZE: equ $FFAF44
 MAP_AREA_LAYER_TYPE: equ $FFAF46 ; 0 = Map on background (Plane B), 1 = Map on foreground (Plane A)
-byte_FFAF47: equ $FFAF47 ; unused 32 byte table for ally combatants
+byte_FFAF47: equ $FFAF47 ; unused 32 byte table for ally combatants => now used as the temp ally name loading space in standard build
 SPRITES_TO_LOAD_NUMBER: equ $FFAF67 ; cleared on update of entities
                                         ; looks like it can reach a maximum of 7 sprite graphics to update per VInt
 SPRITES_FRAME_COUNTER: equ $FFAF69
@@ -758,11 +758,13 @@ SPECIAL_BATTLE_RECORD:      equ savedDataStart+SAVED_DATA_OFFSET_SPECIAL_BATTLE_
 ENEMY_ITEM_DROPPED_FLAGS:   equ savedDataStart+SAVED_DATA_OFFSET_ENEMY_ITEM_DROPPED_FLAGS
 MITHRIL_WEAPONS_ON_ORDER:   equ savedDataStart+SAVED_DATA_OFFSET_MITHRIL_WEAPONS_ON_ORDER ; current mithril weapon index (may be after too, for multiple)
 
+; The vanilla game name loading space is put in an ackward spot in the RAM: after the start of the saved data!
+; We absolutely have to get this out of the way or this will overwrite parts of the expanded saved data in standard build.
 nameLoadingSpace = $FFF7B0
-    if (STANDARD_BUILD&RELOCATED_SAVED_DATA_TO_SRAM=1)
-nameLoadingSpace = $FFE800
+    if (STANDARD_BUILD)
+; This should be a decent compromise as it is a 32 bytes unused RAM region (big enough to hold any name string).
+nameLoadingSpace = byte_FFAF47	
     endif
-
 ALLY_NAME_LOADING_SPACE: equ nameLoadingSpace ; loading space used in the standard build
 
 ERRCODE_BYTE0: equ $FFFFF8 

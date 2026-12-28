@@ -225,6 +225,23 @@ EXPANDED_MAPSPRITES:        equ 1       ; Store mapsprite index in word-sized st
 ROM_EXPANSION:              equ 1       ; 0 = 2 MB ROM, 1 = 4 MB ROM (default), 2 = 6 MB ROM
 SRAM_EXPANSION:             equ 1       ; Expands cartridge SaveRAM from 8KB to 32KB. (8-bit)
 SAVED_DATA_EXPANSION:       equ 1       ; Expands the save file size.
+ALLOW_SAVED_DATA_IN_SRAM:   equ 0		; 0 = OFF, 1 = ON   This is a very risky patch. Read below to understand the consequences.
+
+; ----- /!\ Be careful with ALLOW_SAVED_DATA_IN_SRAM patch /!\ -------------------------------------------------------------------------
+; The current game state (character stats, story flags, item storage...) is stored in RAM at address $FFE800
+; Some room must be reserved for the stack, so we assume we can safely have 5040 bytes in the saved data before risking a stack overlap.
+; When the player saves the game at a church, the saved data is copied from RAM to the SaveRAM.
+; When the player resumes the game from the witch screen, the saved data is copied from SaveRAM to the RAM. So far, so good!
+; If you enable all EXPANDED_* patches, the game state contains currently about 4200 bytes, so we still have plenty of wiggle room left.
+; If you make a hack that requires more than 5040 bytes to hold the saved game state, then you will probably have to move it to SRAM.
+;   (Another option would be to move around unused stuff in RAM to make the RAM chunk of the saved data bigger, not easy to do!)
+;
+; CONSEQUENCES OF ENABLING THIS PATCH:
+; - The first issue (the BIG ONE) you will run into is that MANY emulators do not restore SRAM when loading a state.
+;     (This will lead to a softlock where the game appears to still work, but the game state is completely wrong)
+; - The second issue is that the current implementation of this patch appears to be bugged, as save files may get corrupted and deleted.
+; The key take away is: do not enable this patch. But if you NEED to enable it, be aware you will face big troubles...
+; --------------------------------------------------------------------------------------------------------------------------------------
 
 ; If standard build, and either ROM_EXPANSION or EXPANDED_ITEMS_AND_SPELLS are enabled, build an expanded ROM.
 expandedRom = 0
@@ -258,9 +275,9 @@ expandedSram = 1
     endif
 EXPANDED_SRAM: equ expandedSram
 
-; If standard build, and both EXPANDED_SAVED_DATA and EXPANDED_SRAM are enabled, relocate saved data to cartridge SaveRAM.
+; If standard build, and both EXPANDED_SAVED_DATA, EXPANDED_SRAM and ALLOW_SAVED_DATA_IN_SRAM are enabled, relocate saved data to cartridge SaveRAM.
 relocatedSavedData = 0
-    if (STANDARD_BUILD&(EXPANDED_SAVED_DATA&EXPANDED_SRAM)=1)
+    if (STANDARD_BUILD&(EXPANDED_SAVED_DATA&EXPANDED_SRAM&ALLOW_SAVED_DATA_IN_SRAM)=1)
 relocatedSavedData = 1
     endif
 RELOCATED_SAVED_DATA_TO_SRAM: equ relocatedSavedData

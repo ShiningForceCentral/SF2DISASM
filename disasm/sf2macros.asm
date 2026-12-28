@@ -579,7 +579,7 @@ entryoffset:    equs "ITEMENTRY_OFFSET_INDEX_AND_EQUIPPED_BIT"
 equippedBit:    equs "#ITEMENTRY_UPPERBIT_EQUIPPED"
 entryoffset:    equs "0"
             endif
-            if (STANDARD_BUILD&RELOCATED_SAVED_DATA_TO_SRAM=1)
+            if (STANDARD_BUILD=1)
                 \instruction \equippedBit,COMBATANT_OFFSET_ITEMS+\entryoffset\(\pointer)
             else
                 \instruction \equippedBit,\entryoffset\(\pointer)
@@ -599,7 +599,7 @@ unequipItem: macro pointer
             endm
     
 breakItem: macro pointer
-            if (STANDARD_BUILD&RELOCATED_SAVED_DATA_TO_SRAM=1)
+            if (STANDARD_BUILD=1)
                 bset    #ITEMENTRY_UPPERBIT_BROKEN,COMBATANT_OFFSET_ITEMS(\pointer)
             else
                 bset    #ITEMENTRY_UPPERBIT_BROKEN,(\pointer)
@@ -607,7 +607,7 @@ breakItem: macro pointer
         endm
     
 repairItem: macro pointer
-            if (STANDARD_BUILD&RELOCATED_SAVED_DATA_TO_SRAM=1)
+            if (STANDARD_BUILD=1)
                 bclr    #ITEMENTRY_UPPERBIT_BROKEN,COMBATANT_OFFSET_ITEMS(\pointer)
             else
                 bclr    #ITEMENTRY_UPPERBIT_BROKEN,(\pointer)
@@ -637,7 +637,11 @@ getBattleTurnActor: macro
                 move.b  (a0),\1
             else
                 clr.w   \1
-                getSavedByte CURRENT_BATTLE_TURN, \1
+				if (STANDARD_BUILD)
+					getSavedByte CURRENT_BATTLE_TURN+1, \1
+				else
+					getSavedByte CURRENT_BATTLE_TURN, \1
+				endif
                 loadSavedDataAddress BATTLE_TURN_ORDER, a0
                 move.b  (a0,\1.w),\1
             endif
