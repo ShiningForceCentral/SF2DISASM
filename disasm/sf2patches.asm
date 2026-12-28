@@ -227,6 +227,7 @@ JEWELS_GRANT_STATUS_RESISTANCE:		equ 0		; 0 = OFF, 1 = ON   If enabled, give maj
 UNRESISTED_SLOW_ALWAYS_LAND:		equ 1		; 0 = OFF, 1 = ON   If enabled, Slow debuff will always land successfully if the target has no status resistance (this is enabled in the base game).
 MUDDLE1_IGNORES_STATUS_RESISTANCE:  equ 1		; 0 = OFF, 1 = ON	If enabled, Muddle 1 will ignore status resistance of the target (this is enabled in the base game).
 DAMAGE_CURE_SLEEP:					equ 0		; 0 = OFF, 1 = ON	If enabled, receiving damage will cure sleep status ailment.
+CONSUME_ITEM_IMMEDIATELY:			equ 1 		; 0 = OFF, 1 = ON	If enabled, consumable items are removed immediately when used in battlescene. This allows item drops to work with a full inventory. Don't enable this if you can equip consumable items in your hack.
 
 
 ; Menu enhancements

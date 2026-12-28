@@ -7,6 +7,29 @@
 ; Now making use of previously unused consumable item type bit.
 
 
+battlesceneScript_ConsumeUsedItem:
+	if (CONSUME_ITEM_IMMEDIATELY=1)
+                cmpi.w  #BATTLEACTION_USE_ITEM,(a3)
+                bne.s   @Return                         ; return if not using an item
+
+                movem.l d0-d3/a0,-(sp)
+                move.w  ((BATTLESCENE_ITEM-$1000000)).w,d1  ; d1.w = item entry
+                bsr.w   GetItemDefinitionAddress
+                move.b  ITEMDEF_OFFSET_TYPE(a0),d2      ; d2.b = item type bitfield
+                btst    #ITEMTYPE_BIT_CONSUMABLE,d2
+                beq.s   @Done                       	; continue if item is not a consumable
+                
+                ; Consume item
+                move.b  (a4),d0
+                move.w  BATTLEACTION_OFFSET_ITEM_SLOT(a3),d1
+				bsr.w   RemoveItemBySlot
+				
+@Done:          movem.l (sp)+,d0-d3/a0
+@Return:        rts
+	endif
+
+
+
 battlesceneScript_BreakUsedItem:
                 
                 cmpi.w  #BATTLEACTION_USE_ITEM,(a3)
@@ -17,12 +40,16 @@ battlesceneScript_BreakUsedItem:
                 bsr.w   GetItemDefinitionAddress
                 move.b  ITEMDEF_OFFSET_TYPE(a0),d2      ; d2.b = item type bitfield
                 btst    #ITEMTYPE_BIT_CONSUMABLE,d2
+			if (CONSUME_ITEM_IMMEDIATELY=1)
+				bne.s   @Done							; skip if item is a consumable with CONSUME_ITEM_IMMEDIATELY patch enabled
+			else
                 beq.s   @Continue                       ; continue if item is not a consumable
                 
                 ; Consume item
                 move.b  (a4),d0
                 move.w  BATTLEACTION_OFFSET_ITEM_SLOT(a3),d1
                 bra.s   @RemoveItem
+			endif
                 
 @Continue:      ; Check if item is allowed to break
                 tst.b   d2
