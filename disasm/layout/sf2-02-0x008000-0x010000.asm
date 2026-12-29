@@ -144,8 +144,9 @@
             if (STANDARD_BUILD&HEALER_AI_ENHANCEMENTS=1)
                 include "code\gameflow\battle\ai\command\heal\determinehealingspelllevel-aienhancements.asm"
             else
-                include "code\gameflow\battle\ai\command\heal\determinehealingspelllevel.asm"    ; Determine healing spell level function
-            endif
+                includeIfStandard "code\gameflow\battle\ai\command\heal\determinehealingspelllevel-standard.asm"    ; Determine healing spell level function
+				includeIfVanilla "code\gameflow\battle\ai\command\heal\determinehealingspelllevel.asm"
+			endif
                 include "code\gameflow\battle\ai\command\heal\calculatehealtargetpriority.asm"    ; Calculate heal target priority function
                 include "code\gameflow\battle\ai\command\attack\adjusttargetpriority.asm"    ; Adjust target priority function
                 include "code\gameflow\battle\battlefield\determineattackpositionformoveorder.asm"    ; Determine attack postion for move order function
