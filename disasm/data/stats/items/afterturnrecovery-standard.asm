@@ -27,3 +27,8 @@ table_AfterTurnMpRecoveryForWeapons:
 table_AfterTurnMpRecoveryForRings:
                 
                 tableEnd.b
+
+
+table_AfterTurnHpRecoveryPercentageForClasses:
+                
+                tableEnd.b

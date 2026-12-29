@@ -1422,6 +1422,16 @@ loc_18FC6:
                 move.b  ((FADING_COUNTER_MAX-$1000000)).w,((FADING_COUNTER-$1000000)).w
                 move.w  ((BATTLESCENE_ENEMY_X-$1000000)).w,d4
                 move.w  ((BATTLESCENE_ENEMY_Y-$1000000)).w,d5
+			if (STANDARD_BUILD&SCREEN_SHAKE_ON_ENEMY_KILL=1)
+                move.w  d0,-(sp)
+                move.w  ((BATTLESCENE_ENEMY-$1000000)).w,d0
+                jsr     j_GetCurrentHp
+                tst.w   d1
+                bne.s   @NoShake
+				bsr.w	ApplySpellScreenShake
+@NoShake:
+                move.w  (sp)+,d0
+			endif
                 moveq   #$B,d0
 loc_19004:
                 
@@ -1440,6 +1450,16 @@ loc_19004:
                 add.w   d5,d6
                 bsr.w   MoveEnemyBattlespriteVertically
                 jsr     (WaitForVInt).w
+			if (STANDARD_BUILD&SCREEN_SHAKE_ON_ENEMY_KILL=1)
+                move.w  d0,-(sp)
+                move.w  ((BATTLESCENE_ENEMY-$1000000)).w,d0
+                jsr     j_GetCurrentHp
+                tst.w   d1
+                bne.s   @NoShake2
+				bsr.w	UpdateSpellScreenShake
+@NoShake2:
+                move.w  (sp)+,d0
+			endif
                 dbf     d0,loc_19004
                 move.w  d4,d6
                 bsr.w   MoveEnemyBattlespriteHorizontally
@@ -1700,8 +1720,22 @@ bsc10_displayMessage:
                 move.w  (a6)+,((DIALOGUE_NAME_INDEX_2-$1000000)).w
                 move.l  (a6)+,((DIALOGUE_NUMBER-$1000000)).w
                 clr.w   (CURRENT_SPEECH_SFX).l
+			if (STANDARD_BUILD=1)
+				cmpi.w  #MESSAGE_BATTLE_RECEIVED_ITEM,d0
+				beq.s	@ForceDisplay
+				cmpi.w  #MESSAGE_BATTLE_STORED_ITEM,d0
+				beq.s	@ForceDisplay
+			if (ITEM_DROP_SOUND_EFFECT<>0)
+				cmpi.w  #MESSAGE_BATTLE_DROPPED_ITEM,d0
+				bne.s	@NotItemDrop
+				sndCom	ITEM_DROP_SOUND_EFFECT
+				bra.s	@ForceDisplay
+			endif
+			endif
+		@NotItemDrop:
                 testSavedByte NO_BATTLE_MESSAGES_TOGGLE
                 bne.s   loc_1920C
+		@ForceDisplay:
                 jsr     (DisplayText).l 
                 testSavedByte MESSAGE_SPEED
                 bne.s   loc_1920C
@@ -1775,7 +1809,18 @@ EndBattlescene:
                 dbf     d0,@WaitForInput
 byte_19266:
                 
+			if (STANDARD_BUILD&ENABLE_UNINTERRUPTIBLE_MUSIC=1)
+				; Verify if we should fade out music
+                move.w  d0,-(sp)
+				jsr		ShouldPlayBattlesceneMusic		; d0 = 0 don't play, 1 play
+				cmp.b	#0,d0
+				beq.s	@SkipMusicFadeOut
                 sndCom  SOUND_COMMAND_FADE_OUT
+@SkipMusicFadeOut:
+                move.w  (sp)+,d0
+			else
+                sndCom  SOUND_COMMAND_FADE_OUT
+			endif
                 move.w  ((BATTLESCENE_ALLY-$1000000)).w,d0
                 cmpi.w  #-1,d0
                 beq.s   @Enemy

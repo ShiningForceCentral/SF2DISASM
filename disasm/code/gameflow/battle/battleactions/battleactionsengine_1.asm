@@ -109,6 +109,11 @@ WriteBattlesceneScript:
                 move.w  ((TARGETS_LIST_LENGTH-$1000000)).w,d7
                 subq.w  #1,d7
                 bcs.w   @End
+				
+			if (STANDARD_BUILD&CONSUME_ITEM_IMMEDIATELY=1)
+				bsr.w   battlesceneScript_ConsumeUsedItem
+			endif
+				
 @ApplyActionOnTargets_Loop:
                 
                 moveq   #0,d1

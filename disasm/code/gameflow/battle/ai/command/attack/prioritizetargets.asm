@@ -30,13 +30,25 @@ PrioritizeTargetsForAttackAiCommand:
                 move.l  (sp)+,d0
                 
                 ; Check Item Use
+			if (STANDARD_BUILD=1)
+                move.w  d0,-(sp)						; BUG FIX
+			endif
                 moveq   #0,d3
                 bsr.w   GetNextUsableAttackItem
+			if (STANDARD_BUILD=1)
+                move.w  (sp)+,d0						; BUG FIX
+			endif
                 cmpi.w  #ITEM_NOTHING,d1
                 beq.w   @CheckSpellCast
                 
+			if (STANDARD_BUILD=1)
+                move.w  d0,-(sp)                        ; BUG FIX
+			endif
                 bsr.w   BuildTargetsArrayWithAllCombatants
                 bsr.w   GetTargetsReachableByItem
+			if (STANDARD_BUILD=1)
+                move.w  (sp)+,d0                        ; BUG FIX
+			endif
                 move.w  ((TARGETS_REACHABLE_BY_ITEM_NUMBER-$1000000)).w,d7
                 subq.w  #1,d7
                 bcs.w   @CheckSpellCast ; if no targets are reachable by item, skip ahead to check for targets reachable by spell

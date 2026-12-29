@@ -54,6 +54,7 @@ FIX_EXPLORATION_MAGIC_MENU_ICONS:    equ 1   ; Applies the index mask $3F to spe
 FIX_FIELD_ITEM_CONSUMABLE:           equ 1   ; Field items will only be consumed if the CONSUMABLE flag is set.
 FIX_GARBLED_HP_BAR:                  equ 1   ; Prevents drawing garbage pixels when HP is greater then 600 by continuing to draw black bars instead.
 FIX_GIZMO_ARRANGEMENT:               equ 1   ; Moves the Gizmo enemies during the before battle cutscene to positions matching the battle formation.
+FIX_MASTER_MONK_IN_CUTSCENES:        equ 1   ; Fix cutscenes of battle 29, 31, 32 incorrectly showing death monks instead of master monks.
 FIX_GODDESS_STAFF_DEALS_EXPLOIT:     equ 1   ; If one of the following items is sitting in the Deals section after a DEF-CON switch is activated: Quick Ring, Protect Ring, White Ring, or Running Ring; a Goddess Staff will also be added to Deals.
 FIX_GOLD_GIFT:                       equ 1   ; Gold increases when Minister gives you gift in New Granseal.
 FIX_HIGINS_SPELL:                    equ 1   ; Prevents unequipping from possibly corrupting characters spell entries.
@@ -72,6 +73,9 @@ FIX_SLADE_EXPLODES_AFTER_BATTLE_5:   equ 1   ; Fixes the bug where at the end of
 FIX_SPELL_LEARNING_PROMO_CHECK:      equ 1   ; Correctly determine whether a character is promoted when learning spells.
 FIX_TIMER_WINDOW_POSITION:           equ 1   ; Re-positions the timer window displayed during the Fairy Woods special stage battle to perfectly overlap the gold window when viewing the member status screen.
 FIX_USABLE_ITEM_VALIDATION:          equ 1   ; Compares an item's Use Spell index to the "No spell" index $3F instead of $FF.
+FIX_SPELL_ANIMATION_END_LAG:         equ 1   ; Ensure spell animation finishes at the same time actor reverts to idle animation (i.e: fixes breath animations still playing a little while while actor is idle).
+FIX_NO_ATTACK_RANDOM_SPELL_MUDDLED:  equ 1   ; Disable attack random spells (e.g: Kiwi's breath) when actor is muddled
+FIX_BATTLESCENE_WINDOW_OVERLAP:      equ 1   ; Fix broken text window and enemy status window overlap that may sometimes occur in battlescenes.
 
 
 ; Quality of life features
@@ -97,6 +101,7 @@ SKIP_WITCH_DIALOGUE:                equ 0
 UNLOCK_RENAME_CHARACTERS:           equ 1       ; Hold Start while confirming the leader's name to rename all characters when starting a new game.
 UNLOCK_SOUND_TEST:                  equ 1       ; Hold Up while entering Configuration Mode; there is no need to have set Game Completed save flag.
 BATTLE_CURSOR_SPEED:				equ 0		; 0 = Normal    1 = 25% Faster    2 = 50% Faster    (special turbo mode cursor speed is already at max speed)
+CHARACTER_SWITCH_WAIT_FRAMES:		equ 30		; (30 in the base game) Number of extra wait frames before switching characters in battlescenes.
 
 
 ; Misc. features
@@ -115,7 +120,20 @@ SEND_DROPPED_ITEMS_TO_CARAVAN:      equ 1       ; If character inventory is full
 SPELLS_REFRESH_STATUS_COUNTERS:     equ 1       ; Boost, Slow, and Attack spells refresh status counters instead of failing, as long as the counter is increased by at least 1. Battle messages display the actual regained stats values.
 TRADEABLE_ITEMS:                    equ 0       ; Allow trading items in battle without full inventory.
 TRAP_DAMAGE_RAISES_WITH_DIFFICULTY: equ 0       ; Increase Laser/Burst Rock damage with difficulty.   Normal:100%  Hard:125%  Super: 150%  Ouch: 175%
-SPELL_LEARNING_SOUND_EFFECT:		equ 0		; 0 = 0FF, xxx = Play xxx SFX when a character learns a new spell or upgrades a spell.
+SPELL_LEARNING_SOUND_EFFECT:		equ 0		; 0 = OFF, xxx = Play xxx SFX when a character learns a new spell or upgrades a spell.
+ITEM_DROP_SOUND_EFFECT:				equ 0		; 0 = OFF, xxx = Play xxx SFX when a character gets an item drop.
+SCREEN_SHAKE_ON_ENEMY_KILL:			equ 0		; 0 = OFF, 1 = ON (This won't work when a spell animation that does screen shakes play at the same time)
+
+
+; Music features
+ENABLE_ALLY_SPECIAL_MUSIC:			equ 0		; 0 = OFF, 1 = ON		Enable special battlescene music to play for specific characters (behave like boss music, but doesn't play when using items), defined in 'allybattlescenemusics-standard.asm' file, has highest priority
+ENABLE_ALLY_SUPPORT_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when ally unit uses a spell/item on self or other ally units (e.g: healing and buff spells), doesn't apply if confused by Muddle 2
+       ALLY_SUPPORT_PROMOTED_MUSIC: equ 0		; 						Requires ENABLE_ALLY_SUPPORT_MUSIC patch to be enabled
+ENABLE_ALLY_SPELL_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when ally unit uses a spell/item (restricted to damage and debuff spells if support music patch is also enabled)
+       ALLY_SPELL_PROMOTED_MUSIC:   equ 0		; 						Requires ENABLE_ALLY_SPELL_MUSIC patch to be enabled
+ENABLE_ENEMY_SUPPORT_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when enemy unit uses a spell/item on self or other enemy units (e.g: healing and buff spells), doesn't apply if confused by Muddle 2
+ENABLE_ENEMY_SPELL_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when enemy unit uses a spell/item (restricted to damage and debuff spells if support music patch is also enabled)
+ENABLE_UNINTERRUPTIBLE_MUSIC:		equ 0       ; 0 = OFF, 1 = ON		Keep playing battle map music in battlescenes if the battle map music is present in 'uninterruptiblemusics-standard.asm' list
 
 
 ; Special screens
@@ -173,11 +191,18 @@ RESISTANCE_MINOR_PERCENT:			equ 25		; Minor resistance will adjust spell damage 
 RESISTANCE_MAJOR_PERCENT:			equ 50		; Major resistance will adjust spell damage by -x% (50 in the base game).
 RESISTANCE_WEAKNESS_PERCENT:		equ 25		; Weakness will adjust spell damage by +x% (25 in the base game).
 RESISTANCE_CRITICAL_PERCENT:		equ 25		; Critical hit will adjust spell damage by +x% (25 in the base game). This stacks ADDITIVELY with resistance %.
+RESISTANCE_SUPER_PERCENT:           equ 0		; Super difficulty will adjust spell damage by +x% (0 in the base game). This stacks ADDITIVELY with resistance %.
 ATTACK_DIVIDER						equ 8		; Modify this value to adjust the power of Attack (8 in the base game). As a reminder, first turn Attack increases ATT stat by [3 * (100 / DIVIDER)]%.
 BOOST_DIVIDER						equ 8		; Modify this value to adjust the power of Boost (8 in the base game). As a reminder, first turn Boost increases DEF/AGI stats by [3 * (100 / DIVIDER)]%.
 SLOW_DIVIDER						equ 8		; Modify this value to adjust the power of Slow (8 in the base game). As a reminder, first turn Slow decreases DEF/AGI stats by [3 * (100 / DIVIDER)]%.
 ARCHER_DAMAGE_BONUS_IGNORE_DEF:		equ 0		; 0 = OFF, 1 = ON   Change the Archer 25% damage bonus against Flying/Hovering characters to ignore DEF.
 PLAY_CONSUMABLE_ITEM_ANIMATION:		equ 0		; 0 = OFF, 1 = ON   If enabled, play spell animation attached to a consumable item.
+ATTACKS_CHECK_STATUS_RESISTANCE:	equ 1		; 0 = OFF, 1 = ON   If enabled, status resistance can prevent status ailments from attacks (minor: 1/4 chance of avoiding ailment, major: 1/2 chance).
+JEWELS_GRANT_STATUS_RESISTANCE:		equ 0		; 0 = OFF, 1 = ON   If enabled, give major/immunity to status effects to Bowie when he gets the Jewels.
+UNRESISTED_SLOW_ALWAYS_LAND:		equ 1		; 0 = OFF, 1 = ON   If enabled, Slow debuff will always land successfully if the target has no status resistance (this is enabled in the base game).
+MUDDLE1_IGNORES_STATUS_RESISTANCE:  equ 1		; 0 = OFF, 1 = ON	If enabled, Muddle 1 will ignore status resistance of the target (this is enabled in the base game).
+DAMAGE_CURE_SLEEP:					equ 0		; 0 = OFF, 1 = ON	If enabled, receiving damage will cure sleep status ailment.
+CONSUME_ITEM_IMMEDIATELY:			equ 1 		; 0 = OFF, 1 = ON	If enabled, consumable items are removed immediately when used in battlescene. This allows item drops to work with a full inventory. Don't enable this if you can equip consumable items in your hack.
 
 
 ; Menu enhancements
@@ -203,15 +228,8 @@ SECOND_MEMBERS_LIST_PAGE: equ secondMembersListPage
 
 
 ; Sound driver
-MUSIC_RESUMING:                     equ 1       ; 
-RESUME_BATTLEFIELD_MUSIC_ONLY:      equ 1       ; Do not resume battlescene music.
+MUSIC_RESUMING:                     equ 1       ; Enable music resuming (musics only resume in battlescenes if they are added to 'resumingbattlescenemusics-standard.asm' list)
 RESUME_MUSIC_AFTER_JOIN_JINGLE:     equ 1       ; Resume background music after playing a "Joined the Force" jingle.
-
-resumeBattlesceneMusic = 1
-    if (RESUME_BATTLEFIELD_MUSIC_ONLY=1)
-resumeBattlesceneMusic = 0
-    endif
-RESUME_BATTLESCENE_MUSIC: equ resumeBattlesceneMusic
 
 
 ; Data expansions
