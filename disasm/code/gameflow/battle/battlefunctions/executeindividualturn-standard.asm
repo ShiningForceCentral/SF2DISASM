@@ -324,10 +324,9 @@ DetermineRandomAttackSpell:
 ; Load battlescene music index for combatant d0.w
 
 LoadBattlesceneMusicIndex:
-                
+				
                 movem.l d1-d2/a0,-(sp)
                 tst.b   d0
-
                 bmi     @Enemy
 
 				if (ENABLE_ALLY_SPECIAL_MUSIC=1)
@@ -384,10 +383,28 @@ LoadBattlesceneMusicIndex:
 
                 move.b  #MUSIC_ATTACK,d3
                 jsr     GetClassType
-                beq.s   @LoadIndex
+                beq     @LoadIndex
                 move.b  #MUSIC_PROMOTED_ATTACK,d3
                 bra.s   @LoadIndex
-@Enemy:         move.b  #MUSIC_ENEMY_ATTACK,d3
+
+                if (ENABLE_ALLY_SUPPORT_MUSIC=1)
+@SupportMusic:
+                    move.b  #ALLY_SUPPORT_MUSIC,d3
+                    jsr     GetClassType
+                    beq.s   @LoadIndex
+                    move.b  #ALLY_SUPPORT_PROMOTED_MUSIC,d3
+                    bra.s   @LoadIndex
+                endif
+                if (ENABLE_ALLY_SPELL_MUSIC=1)
+@SpellOrItemMusic:
+                    move.b  #ALLY_SPELL_MUSIC,d3
+                    jsr     GetClassType
+                    beq.s   @LoadIndex
+                    move.b  #ALLY_SPELL_PROMOTED_MUSIC,d3
+                    bra.s   @LoadIndex
+                endif
+
+@Enemy:			; Check for special music assigned to this monster
                 lea     table_EnemyBattlesceneMusics(pc), a0
                 jsr     GetEnemy
                 moveq   #1,d2
