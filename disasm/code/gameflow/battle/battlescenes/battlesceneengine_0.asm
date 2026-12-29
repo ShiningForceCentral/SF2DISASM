@@ -1725,9 +1725,9 @@ bsc10_displayMessage:
 				beq.s	@ForceDisplay
 				cmpi.w  #MESSAGE_BATTLE_STORED_ITEM,d0
 				beq.s	@ForceDisplay
+			if (ITEM_DROP_SOUND_EFFECT<>0)
 				cmpi.w  #MESSAGE_BATTLE_DROPPED_ITEM,d0
 				bne.s	@NotItemDrop
-			if (ITEM_DROP_SOUND_EFFECT<>0)
 				sndCom	ITEM_DROP_SOUND_EFFECT
 				bra.s	@ForceDisplay
 			endif
