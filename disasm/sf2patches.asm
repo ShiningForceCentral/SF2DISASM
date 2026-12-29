@@ -126,21 +126,14 @@ SCREEN_SHAKE_ON_ENEMY_KILL:			equ 0		; 0 = OFF, 1 = ON (This won't work when a s
 
 
 ; Music features
-ENABLE_ALLY_SPECIAL_MUSIC:			equ 0		; Enable specific battlescene music to play for specific characters (behave like boss music, but doesn't play when using items), defined in 'allybattlescenemusics-standard.asm' file, has highest priority
-ENABLE_ALLY_SUPPORT_MUSIC:			equ 0		; Enable specific battlescene music to play when ally unit uses a spell/item on self or other ally units (e.g: healing and buff spells), doesn't apply if affected by Muddle
-ENABLE_ALLY_SPELL_MUSIC:			equ 0		; Enable specific battlescene music to play when ally unit uses a spell/item (restricted to damage and debuff spells if support music patch is also enabled)
-ENABLE_ENEMY_SUPPORT_MUSIC:			equ 0		; Enable specific battlescene music to play when enemy unit uses a spell/item on self or other enemy units (e.g: healing and buff spells), doesn't apply if affected by Muddle
-ENABLE_ENEMY_SPELL_MUSIC:			equ 0		; Enable specific battlescene music to play when enemy unit uses a spell/item (restricted to damage and debuff spells if support music patch is also enabled)
-ENABLE_UNINTERRUPTIBLE_MUSIC:		equ 0       ; Keep playing battle map music in battlescenes if the battle map music is present in 'uninterruptiblemusics-standard.asm' list
-
-
-; Support/spell patch music selector (note: this patch works best if you add new custom musics)
-ALLY_SUPPORT_MUSIC:   				equ MUSIC_SHRINE		; Requires ENABLE_ALLY_SUPPORT_MUSIC patch to be enabled
-ALLY_SUPPORT_PROMOTED_MUSIC:   		equ MUSIC_ELVEN_TOWN	; Requires ENABLE_ALLY_SUPPORT_MUSIC patch to be enabled
-ALLY_SPELL_MUSIC:   				equ MUSIC_WITCH			; Requires ENABLE_ALLY_SPELL_MUSIC patch to be enabled
-ALLY_SPELL_PROMOTED_MUSIC:   		equ MUSIC_INTRO			; Requires ENABLE_ALLY_SPELL_MUSIC patch to be enabled
-ENEMY_SUPPORT_MUSIC:   				equ MUSIC_SUSPEND		; Requires ENABLE_ENEMY_SUPPORT_MUSIC patch to be enabled
-ENEMY_SPELL_MUSIC:   				equ MUSIC_BOSS_ATTACK	; Requires ENABLE_ENEMY_SPELL_MUSIC patch to be enabled
+ENABLE_ALLY_SPECIAL_MUSIC:			equ 0		; 0 = OFF, 1 = ON		Enable special battlescene music to play for specific characters (behave like boss music, but doesn't play when using items), defined in 'allybattlescenemusics-standard.asm' file, has highest priority
+ENABLE_ALLY_SUPPORT_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when ally unit uses a spell/item on self or other ally units (e.g: healing and buff spells), doesn't apply if confused by Muddle 2
+       ALLY_SUPPORT_PROMOTED_MUSIC: equ 0		; 						Requires ENABLE_ALLY_SUPPORT_MUSIC patch to be enabled
+ENABLE_ALLY_SPELL_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when ally unit uses a spell/item (restricted to damage and debuff spells if support music patch is also enabled)
+       ALLY_SPELL_PROMOTED_MUSIC:   equ 0		; 						Requires ENABLE_ALLY_SPELL_MUSIC patch to be enabled
+ENABLE_ENEMY_SUPPORT_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when enemy unit uses a spell/item on self or other enemy units (e.g: healing and buff spells), doesn't apply if confused by Muddle 2
+ENABLE_ENEMY_SPELL_MUSIC:			equ 0		; 0 = OFF, xxx = ON		Enable xxx battlescene music to play when enemy unit uses a spell/item (restricted to damage and debuff spells if support music patch is also enabled)
+ENABLE_UNINTERRUPTIBLE_MUSIC:		equ 0       ; 0 = OFF, 1 = ON		Keep playing battle map music in battlescenes if the battle map music is present in 'uninterruptiblemusics-standard.asm' list
 
 
 ; Special screens

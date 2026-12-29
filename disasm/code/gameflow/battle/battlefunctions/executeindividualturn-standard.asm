@@ -353,7 +353,7 @@ LoadBattlesceneMusicIndex:
                     bra	    @LoadIndex ; Submit the special music
 @SpecialMusicDisabled:
 				endif
-                if (ENABLE_ALLY_SUPPORT_MUSIC=1)
+                if (ENABLE_ALLY_SUPPORT_MUSIC<>0)
 					; Fix for ranged attacks that trigger support music incorrectly (because no target is visible at the start of the scene)
 					move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
                     cmpi.w  #BATTLEACTION_ATTACK,d2
@@ -372,7 +372,7 @@ LoadBattlesceneMusicIndex:
 @SupportMusicDisabled:
                 endif
 
-                if (ENABLE_ALLY_SPELL_MUSIC=1)
+                if (ENABLE_ALLY_SPELL_MUSIC<>0)
                     ; Check if battle action is a spell or item
                     move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
                     cmpi.w  #BATTLEACTION_CAST_SPELL,d2
@@ -387,20 +387,24 @@ LoadBattlesceneMusicIndex:
                 move.b  #MUSIC_PROMOTED_ATTACK,d3
                 bra.s   @LoadIndex
 
-                if (ENABLE_ALLY_SUPPORT_MUSIC=1)
+                if (ENABLE_ALLY_SUPPORT_MUSIC<>0)
 @SupportMusic:
-                    move.b  #ALLY_SUPPORT_MUSIC,d3
+                    move.b  #ENABLE_ALLY_SUPPORT_MUSIC,d3
+				if (ALLY_SUPPORT_PROMOTED_MUSIC<>0)
                     jsr     GetClassType
                     beq.s   @LoadIndex
                     move.b  #ALLY_SUPPORT_PROMOTED_MUSIC,d3
+				endif
                     bra.s   @LoadIndex
                 endif
-                if (ENABLE_ALLY_SPELL_MUSIC=1)
+                if (ENABLE_ALLY_SPELL_MUSIC<>0)
 @SpellOrItemMusic:
-                    move.b  #ALLY_SPELL_MUSIC,d3
+                    move.b  #ENABLE_ALLY_SPELL_MUSIC,d3
+				if (ALLY_SPELL_PROMOTED_MUSIC<>0)
                     jsr     GetClassType
                     beq.s   @LoadIndex
                     move.b  #ALLY_SPELL_PROMOTED_MUSIC,d3
+				endif
                     bra.s   @LoadIndex
                 endif
 
@@ -413,7 +417,7 @@ LoadBattlesceneMusicIndex:
                 move.b  (a0),d3 ; Special music found
                 bra.s   @LoadIndex ; Load the special music
 @EnemyNotSpecial:
-                if (ENABLE_ENEMY_SUPPORT_MUSIC=1)
+                if (ENABLE_ENEMY_SUPPORT_MUSIC<>0)
 					; Fix for ranged attacks that trigger support music incorrectly (because no target is visible at the start of the scene)
 					move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
                     cmpi.w  #BATTLEACTION_ATTACK,d2
@@ -431,7 +435,7 @@ LoadBattlesceneMusicIndex:
                     beq.s   @EnemySupportMusic ; No Force member target in the battlescene and not muddled: go ahead with support music
 @EnemySupportMusicDisabled:
                 endif
-                if (ENABLE_ENEMY_SPELL_MUSIC=1)
+                if (ENABLE_ENEMY_SPELL_MUSIC<>0)
                     ; Check if battle action is a spell or item
                     move.w  ((CURRENT_BATTLEACTION-$1000000)).w,d2
                     cmpi.w  #BATTLEACTION_CAST_SPELL,d2
@@ -444,14 +448,14 @@ LoadBattlesceneMusicIndex:
 				move.b  #MUSIC_ENEMY_ATTACK,d3
                 bra.s   @LoadIndex
 				
-                if (ENABLE_ENEMY_SUPPORT_MUSIC=1)
+                if (ENABLE_ENEMY_SUPPORT_MUSIC<>0)
 @EnemySupportMusic:
-                    move.b  #ENEMY_SUPPORT_MUSIC,d3
+                    move.b  #ENABLE_ENEMY_SUPPORT_MUSIC,d3
                     bra.s   @LoadIndex
 				endif
-                if (ENABLE_ENEMY_SPELL_MUSIC=1)
+                if (ENABLE_ENEMY_SPELL_MUSIC<>0)
 @EnemySpellOrItemMusic:
-                    move.b  #ENEMY_SPELL_MUSIC,d3
+                    move.b  #ENABLE_ENEMY_SPELL_MUSIC,d3
                     bra.s   @LoadIndex
 				endif
 
