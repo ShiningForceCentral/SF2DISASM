@@ -67,10 +67,10 @@ rjt_SpellEffects:
                 dc.w spellEffect_FairyTear-rjt_SpellEffects ; SHINE
                 dc.w spellEffect_Bolt-rjt_SpellEffects ; ODDEYE
             if (EXPANDED_ITEMS_AND_SPELLS=1)
-                dc.w spellEffect_FlameBreath-rjt_SpellEffects   ; DRAGON_BREATH
-                dc.w spellEffect_ThunderBreath-rjt_SpellEffects ; THUNDER_BREATH
-                dc.w spellEffect_Bolt-rjt_SpellEffects          ; SKIP_BATTLE
-                dc.w spellEffect_Bolt-rjt_SpellEffects          ; TAROS
+                dc.w spellEffect_Bolt-rjt_SpellEffects       ; spell44
+                dc.w spellEffect_Bolt-rjt_SpellEffects       ; spell45
+                dc.w spellEffect_Bolt-rjt_SpellEffects       ; spell46
+                dc.w spellEffect_Bolt-rjt_SpellEffects       ; spell47
                 dc.w spellEffect_None-rjt_SpellEffects       ; spell48
                 dc.w spellEffect_None-rjt_SpellEffects       ; spell49
                 dc.w spellEffect_None-rjt_SpellEffects       ; spell50
@@ -617,50 +617,6 @@ spellEffect_Sleep:
                 rts
 
     ; End of function spellEffect_Sleep
-
-                modend
-
-; =============== S U B R O U T I N E =======================================
-
-; In: d2.w = target's resistance setting
-
-
-spellEffect_ThunderBreath:
-                
-                module
-				
-                moveq   #CHANCE_TO_CRITICAL_THUNDER_BREATH,d3 ; 1/8 chance to critical hit
-                bsr.w   battlesceneScript_CalculateSpellDamage
-				
-				; Skip ailment if target is dead
-                tst.b   targetDies(a2)
-                bne.s   @Return
-				
-				; Try to inflict ailment
-                moveq   #CHANCE_TO_INFLICT_STUN,d2
-				bsr.w   battlesceneScript_AdjustSpellEffectiveness
-                moveq   #CHANCE_TO_INFLICT,d0
-                jsr     (GenerateRandomOrDebugNumber).w
-                cmp.w   d2,d0
-                bcs.s   @Return		; Roll failed
-
-				; Successful!
-                jsr     GetStatusEffects
-                ori.w   #STATUSEFFECT_STUN,d1
-                btst    #COMBATANT_BIT_ENEMY,d0
-                bne.s   @Enemy       
-                executeAllyReaction #0,#0,d1,#1 ; HP change (signed), MP change (signed), Status Effects, Flags
-                bra.s   @BattleMessage
-@Enemy:
-                
-                executeEnemyReaction #0,#0,d1,#1 ; HP change (signed), MP change (signed), Status Effects, Flags
-@BattleMessage:
-
-                displayMessage #MESSAGE_BATTLE_IS_STUNNED,d0,#0,#0 ; Message, Combatant, Item or Spell, Number
-@Return:
-                rts
-
-    ; End of function spellEffect_ThunderBreath
 
                 modend
 
