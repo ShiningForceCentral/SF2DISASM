@@ -2115,14 +2115,13 @@ PER_ACTION_EXP_CAP: equ 49
 ; Standard build game code works by multiplying the base chance by 0.75, 0.5 or 0 depending on status ailment resistance
 ; The two quirks described below can be kept by turning on the appropriate patch in sf2patches.asm!
 CHANCE_TO_INFLICT: equ 64 ; N/64 chance
-CHANCE_TO_INFLICT_MUDDLE1: equ 45 ; 45/64 base chance to inflict muddle 1
+CHANCE_TO_INFLICT_MUDDLE1: equ 24 ; 24/64 base chance to inflict muddle 1
 CHANCE_TO_INFLICT_MUDDLE2: equ 24 ; 24/64 base chance to inflict muddle 2
-CHANCE_TO_INFLICT_DESOUL: equ 13 ; 13/64 base chance to inflict desoul
-CHANCE_TO_INFLICT_DESOUL_BETTER: equ 51 ; 51/64 base chance to inflict desoul when target is below 50% HP
-CHANCE_TO_INFLICT_SLOW: equ 45 ; 45/64 base chance to inflict slow
-CHANCE_TO_INFLICT_SILENCE: equ 45 ; 45/64 base chance to inflict silence
-CHANCE_TO_INFLICT_SLEEP: equ 32 ; 32/64 base chance to inflict sleep
-CHANCE_TO_INFLICT_STUN: equ 16 ; 16/64 base chance to inflict stun
+CHANCE_TO_INFLICT_DESOUL: equ 24 ; 24/64 base chance to inflict desoul
+CHANCE_TO_INFLICT_DESOUL_BETTER: equ 24 ; 24/64 base chance to inflict desoul when target is below 50% HP
+CHANCE_TO_INFLICT_SLOW: equ 24 ; 24/64 base chance to inflict slow
+CHANCE_TO_INFLICT_SILENCE: equ 24 ; 24/64 base chance to inflict silence
+CHANCE_TO_INFLICT_SLEEP: equ 24 ; 24/64 base chance to inflict sleep
 	else
 ; Original game code is based on maths: up to 3 (depending on status ailment resistance) is added to base value to get the final value
 ; This means "status immunity" won't grant full immunity if you increase the chance of a status ailment...
