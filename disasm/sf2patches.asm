@@ -120,8 +120,8 @@ SEND_DROPPED_ITEMS_TO_CARAVAN:      equ 1       ; If character inventory is full
 SPELLS_REFRESH_STATUS_COUNTERS:     equ 1       ; Boost, Slow, and Attack spells refresh status counters instead of failing, as long as the counter is increased by at least 1. Battle messages display the actual regained stats values.
 TRADEABLE_ITEMS:                    equ 0       ; Allow trading items in battle without full inventory.
 TRAP_DAMAGE_RAISES_WITH_DIFFICULTY: equ 0       ; Increase Laser/Burst Rock damage with difficulty.   Normal:100%  Hard:125%  Super: 150%  Ouch: 175%
-SPELL_LEARNING_SOUND_EFFECT:		equ 0		; 0 = 0FF, xxx = Play xxx SFX when a character learns a new spell or upgrades a spell.
-ITEM_DROP_SOUND_EFFECT:				equ 0		; 0 = 0FF, xxx = Play xxx SFX when a character gets an item drop.
+SPELL_LEARNING_SOUND_EFFECT:		equ 0		; 0 = OFF, xxx = Play xxx SFX when a character learns a new spell or upgrades a spell.
+ITEM_DROP_SOUND_EFFECT:				equ 0		; 0 = OFF, xxx = Play xxx SFX when a character gets an item drop.
 SCREEN_SHAKE_ON_ENEMY_KILL:			equ 0		; 0 = OFF, 1 = ON (This won't work when a spell animation that does screen shakes play at the same time)
 
 
